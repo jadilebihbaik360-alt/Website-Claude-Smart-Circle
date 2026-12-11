@@ -23,6 +23,7 @@ export default async function ResourceEdit({ params }: { params: Promise<{ resou
     const { data } = await supabase.from(res.table).select("*").eq("id", id).maybeSingle();
     if (!data) notFound();
     record = data;
+    if (p.role === "coach" && res.scope === "owner" && data.owner_id !== p.id) redirect(`/admin/${resource}`);
   }
   const [{ data: cats }, { data: coaches }, { data: users }] = await Promise.all([
     supabase.from("categories").select("id,name,type").order("name"),

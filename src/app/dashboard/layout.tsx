@@ -26,11 +26,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <div className="card flex h-full flex-col p-4">
             <div className="px-2 pb-4"><Logo name={s.site_name} logoUrl={s.logo_url} href="/dashboard" /></div>
             <SideNav items={nav} />
-            <div className="mt-auto hidden space-y-2 border-t border-navy/10 pt-4 lg:block">
+            <div className="mt-auto space-y-2 border-t border-navy/10 pt-4">
               {ADMIN_AREA_ROLES.includes(profile.role) && (
                 <Link href="/admin" className="btn-outline btn-sm w-full"><Shield size={14} /> Panel Admin</Link>
               )}
-              <div className="px-1 text-xs">
+              <div className="hidden px-1 text-xs lg:block">
                 <p className="truncate font-semibold">{profile.full_name || profile.email}</p>
                 <p className="text-navy/50">{ROLE_LABEL[profile.role]}</p>
               </div>

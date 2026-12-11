@@ -27,8 +27,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <div className="px-2 pb-1"><Logo href="/admin" /></div>
             <p className="mb-3 px-2 text-[11px] font-bold uppercase tracking-widest text-brand">Panel Admin</p>
             <div className="min-h-0 flex-1 overflow-y-auto"><SideNav items={items} /></div>
-            <div className="mt-3 hidden space-y-2 border-t border-navy/10 pt-4 lg:block">
-              <div className="px-1 text-xs"><p className="truncate font-semibold">{p.full_name || p.email}</p><p className="text-navy/50">{ROLE_LABEL[p.role]}</p></div>
+            <div className="mt-3 space-y-2 border-t border-navy/10 pt-4">
+              <div className="hidden px-1 text-xs lg:block"><p className="truncate font-semibold">{p.full_name || p.email}</p><p className="text-navy/50">{ROLE_LABEL[p.role]}</p></div>
               <div className="flex gap-2">
                 <Link href="/dashboard" className="btn-ghost btn-sm flex-1">Dashboard ahli</Link>
                 <form action={logout} className="flex-1"><button className="btn-ghost btn-sm w-full">Log keluar</button></form>

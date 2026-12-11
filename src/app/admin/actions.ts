@@ -37,9 +37,10 @@ export async function saveRecord(resourceKey: string, id: string, isNew: boolean
   }
   if (res.scope === "owner" && isNew) data.owner_id = profile.id;
 
-  const { error } = isNew
-    ? await supabase.from(res.table).insert({ id, ...data })
-    : await supabase.from(res.table).update(data).eq("id", id);
+  const { data: written, error } = isNew
+    ? await supabase.from(res.table).insert({ id, ...data }).select("id")
+    : await supabase.from(res.table).update(data).eq("id", id).select("id");
+  if (!error && !written?.length) return { error: "Anda tidak dibenarkan mengubah rekod ini." };
   if (error) {
     if (error.code === "23505") return { error: "Rekod dengan nilai ini sudah wujud." };
     console.error("saveRecord", res.key, error.code, error.message);

@@ -22,8 +22,7 @@ export default async function ResourceList({ params }: { params: Promise<{ resou
 
   let q = supabase.from(res.table).select("*").order(res.orderBy.column, { ascending: res.orderBy.ascending ?? false });
   if (p.role === "coach") {
-    if (res.scope === "owner") q = q.eq("owner_id", p.id);
-    else if (res.scope === "coach_self") q = q.eq("user_id", p.id);
+    if (res.scope === "coach_self") q = q.eq("user_id", p.id);
     else if (res.scope === "coach_service") {
       const { data: mine } = await supabase.from("coaches").select("id").eq("user_id", p.id);
       q = q.in("coach_id", (mine ?? []).map((c) => c.id).concat("00000000-0000-0000-0000-000000000000"));
@@ -52,6 +51,7 @@ export default async function ResourceList({ params }: { params: Promise<{ resou
           <tbody>
             {rows.map((r) => {
               const id = String(r.id);
+              const mine = p.role !== "coach" || res.scope !== "owner" || r.owner_id === p.id;
               return (
                 <tr key={id} className="border-b border-navy/5 last:border-0 hover:bg-mist/40">
                   {res.columns.map((c, i) => {
@@ -66,8 +66,9 @@ export default async function ResourceList({ params }: { params: Promise<{ resou
                     return <td key={c.name} className={`px-4 py-3 ${i === 0 ? "max-w-[280px] truncate font-semibold" : ""}`}>{cell}</td>;
                   })}
                   <td className="whitespace-nowrap px-4 py-2 text-right">
-                    <Link href={`/admin/${res.key}/${id}`} className="inline-flex rounded-lg p-2 text-navy/70 hover:bg-sky-50" aria-label="Edit" title="Edit"><Pencil size={16} /></Link>
-                    {canDelete && <DeleteButton resource={res.key} id={id} label={String(r[res.columns[0].name] ?? "rekod")} />}
+                    {mine ? <Link href={`/admin/${res.key}/${id}`} className="inline-flex rounded-lg p-2 text-navy/70 hover:bg-sky-50" aria-label="Edit" title="Edit"><Pencil size={16} /></Link>
+                      : <span className="text-xs text-navy/40">Baca sahaja</span>}
+                    {mine && canDelete && <DeleteButton resource={res.key} id={id} label={String(r[res.columns[0].name] ?? "rekod")} />}
                   </td>
                 </tr>
               );
