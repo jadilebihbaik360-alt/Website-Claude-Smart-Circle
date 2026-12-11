@@ -11,7 +11,7 @@ export default async function RegisterPage() {
   return (
     <>
       <h1 className="text-2xl">Daftar ahli</h1>
-      <p className="mb-6 mt-1 text-sm text-navy/60">Akaun baharu akan disemak dan diluluskan oleh admin sebelum kandungan ahli dibuka.</p>
+      <p className="mb-6 mt-1 text-sm text-navy/60">{s.auto_approve_members === "true" ? "Daftar percuma dan terus mula belajar selepas mengesahkan e-mel anda." : "Akaun baharu akan disemak dan diluluskan oleh admin sebelum kandungan ahli dibuka."}</p>
       <MembershipInfo s={s} />
       <RegisterForm />
       <p className="mt-4 text-center text-xs text-navy/50">Dengan mendaftar, anda bersetuju dengan <Link href="/terms" className="underline">Terma</Link> dan <Link href="/privacy" className="underline">Polisi Privasi</Link>.</p>
