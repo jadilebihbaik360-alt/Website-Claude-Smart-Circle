@@ -45,9 +45,18 @@ export function PurchaseBox({ type, id, priceMode, price, pending, pay, userId, 
           <button className="btn-primary" disabled={busy}>{busy ? "Menghantar…" : "Teruskan ke pembayaran"}</button>
         </form>
       )}
+      {!purchaseId && (
+        <div className="mt-4 border-t border-navy/10 pt-4 text-sm text-navy/65">
+          <p className="mb-2">Sistem sesak atau tidak dapat meneruskan? Hubungi admin terus, kami bantu siapkan akses anda.</p>
+          <WhatsAppButton phone={pay.whatsapp} className="btn-outline btn-sm" label="Hubungi admin di WhatsApp"
+            text={`Salam admin, saya mahu dapatkan "${title}". Pautan: ${process.env.NEXT_PUBLIC_SITE_URL ?? ""}${ITEM_PATH[type] ?? "/dashboard"}${ITEM_PATH[type] && type !== "prompt" ? `/${id}` : ""}`} />
+        </div>
+      )}
     </div>
   );
 }
+
+const ITEM_PATH: Record<string, string> = { ebook: "/dashboard/ebooks", class: "/dashboard/classes", tutorial: "/dashboard/tutorials", prompt: "/dashboard/prompts" };
 
 function PaymentCard({ purchaseId, amount, hasProof, pay, userId, title }: {
   purchaseId: string; amount?: number; hasProof: boolean; pay: PayInfo; userId: string; title: string;

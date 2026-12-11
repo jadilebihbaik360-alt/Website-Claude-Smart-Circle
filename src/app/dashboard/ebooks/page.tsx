@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpen } from "lucide-react";
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { categoriesOf } from "@/lib/content";
+import { categoriesOf, priceLabel } from "@/lib/content";
 import { publicUrl } from "@/lib/utils";
 import { AccessBadge, CategoryChips, Empty, PageTitle } from "@/components/dashboard/ui";
 import type { EbookRow } from "@/types/db";
@@ -34,7 +34,11 @@ export default async function EbooksPage({ searchParams }: { searchParams: Promi
                   : <div className="flex h-full items-center justify-center text-brand"><BookOpen size={44} /></div>}
               </div>
               <div className="p-3"><AccessBadge item={e} /><h3 className="mt-2 text-base leading-snug">{e.title}</h3>
-                {e.can_view && <p className="mt-1 text-xs font-semibold text-emerald-700">✓ Anda mempunyai akses</p>}</div>
+                {e.can_view ? <p className="mt-1 text-xs font-semibold text-emerald-700">✓ Anda mempunyai akses</p>
+                  : <p className="mt-1 text-xs text-navy/60">{priceLabel(e)}</p>}
+                <span className={`${e.can_view ? "btn-navy" : "btn-primary"} btn-sm mt-3 w-full justify-center`}>
+                  {e.can_view ? "Baca eBook" : "Beli eBook"}
+                </span></div>
             </Link>
           ))}
         </div>
