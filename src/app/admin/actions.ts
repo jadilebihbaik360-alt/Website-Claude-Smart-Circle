@@ -42,7 +42,8 @@ export async function saveRecord(resourceKey: string, id: string, isNew: boolean
     : await supabase.from(res.table).update(data).eq("id", id);
   if (error) {
     if (error.code === "23505") return { error: "Rekod dengan nilai ini sudah wujud." };
-    return { error: error.code === "42501" ? "Anda tidak dibenarkan mengubah rekod ini." : "Gagal menyimpan. Cuba lagi." };
+    console.error("saveRecord", res.key, error.code, error.message);
+    return { error: error.code === "42501" && !/permission denied for/.test(error.message) ? "Anda tidak dibenarkan mengubah rekod ini." : `Gagal menyimpan (${error.code}: ${error.message})` };
   }
   revalidatePath(`/admin/${res.key}`);
   revalidatePath("/", "layout");
@@ -137,7 +138,7 @@ export async function saveSettings(values: Record<string, string>): Promise<Save
   const rows = Object.entries(values).filter(([k]) => allowed.has(k)).map(([key, value]) => ({ key, value: String(value).slice(0, 20000), updated_at: new Date().toISOString() }));
   const supabase = await createClient();
   const { error } = await supabase.from("site_settings").upsert(rows);
-  if (error) return { error: "Gagal menyimpan tetapan." };
+  if (error) { console.error("saveSettings", error.code, error.message); return { error: `Gagal menyimpan tetapan (${error.code}: ${error.message})` }; }
   revalidatePath("/", "layout");
   return { ok: true };
 }
