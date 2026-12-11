@@ -7,7 +7,7 @@ import { requireProfile, STAFF_ROLES } from "@/lib/auth";
 import { getResource } from "@/lib/resources";
 import { parsePayload } from "@/lib/resource-schema";
 import { SETTING_DEFS, getSettings } from "@/lib/settings";
-import { sendMail, approvalEmail, premiumEmail } from "@/lib/mail";
+import { sendMail, approvalEmail, premiumEmail, accessEmail } from "@/lib/mail";
 
 export type SaveResult = { ok?: boolean; error?: string; notice?: string; errors?: Record<string, string> };
 
@@ -114,6 +114,19 @@ export async function updateUser(userId: string, role: string, status: string, i
   return { ok: true };
 }
 
+
+const ITEM_TABLE: Record<string, string> = { class: "classes", ebook: "ebooks", prompt: "prompts", tutorial: "tutorials" };
+async function notifyAccess(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, itemType: string, itemId: string, amount: number): Promise<string> {
+  const [{ data: u }, { data: item }] = await Promise.all([
+    supabase.from("profiles").select("email, full_name").eq("id", userId).maybeSingle(),
+    supabase.from(ITEM_TABLE[itemType]).select("title").eq("id", itemId).maybeSingle(),
+  ]);
+  if (!u?.email) return "Disahkan (e-mel ahli tiada).";
+  const s = await getSettings();
+  const r = await sendMail({ to: u.email, ...accessEmail(s, { name: u.full_name ?? "", itemType, itemId, title: (item as { title?: string } | null)?.title ?? "kandungan", amount }) });
+  return r.sent ? "Disahkan & e-mel makluman dihantar kepada ahli." : `Disahkan, tetapi e-mel tidak dihantar (${r.reason}).`;
+}
+
 export async function setPurchaseStatus(purchaseId: string, status: string, amount?: number, reference?: string): Promise<SaveResult> {
   await superOnly();
   const parsed = z.object({
@@ -125,9 +138,13 @@ export async function setPurchaseStatus(purchaseId: string, status: string, amou
   const patch: Record<string, unknown> = { status: parsed.data.status, paid_at: parsed.data.status === "paid" ? new Date().toISOString() : null };
   if (parsed.data.amount !== undefined) patch.amount = parsed.data.amount;
   if (parsed.data.reference) patch.provider_ref = parsed.data.reference;
-  const { error } = await supabase.from("purchases").update(patch).eq("id", parsed.data.id);
+  const { data: before } = await supabase.from("purchases").select("status").eq("id", parsed.data.id).maybeSingle();
+  const { data: row, error } = await supabase.from("purchases").update(patch).eq("id", parsed.data.id)
+    .select("user_id,item_type,item_id,amount").maybeSingle();
   if (error) return { error: error.code === "23505" ? "Pengguna ini sudah mempunyai rekod 'paid' untuk item tersebut." : "Gagal mengemas kini." };
   revalidatePath("/admin/payments");
+  if (row && before?.status !== "paid" && parsed.data.status === "paid")
+    return { ok: true, notice: await notifyAccess(supabase, row.user_id, row.item_type, row.item_id, Number(row.amount)) };
   return { ok: true };
 }
 
@@ -146,7 +163,7 @@ export async function grantAccess(userId: string, itemType: string, itemId: stri
   });
   if (error) return { error: error.code === "23505" ? "Pengguna ini sudah mempunyai akses berbayar." : "Gagal memberi akses." };
   revalidatePath("/admin/payments");
-  return { ok: true };
+  return { ok: true, notice: await notifyAccess(supabase, d.userId, d.itemType, d.itemId, d.amount) };
 }
 
 export async function saveSettings(values: Record<string, string>): Promise<SaveResult> {

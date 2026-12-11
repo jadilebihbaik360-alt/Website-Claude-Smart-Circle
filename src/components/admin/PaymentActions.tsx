@@ -8,10 +8,11 @@ export function PurchaseActions({ id, status, amount }: { id: string; status: st
   const [amt, setAmt] = useState(String(amount));
   const [ref, setRef] = useState("");
   const [err, setErr] = useState("");
+  const [info, setInfo] = useState("");
   const [pending, start] = useTransition();
   const run = (s: string) => start(async () => {
     const r = await setPurchaseStatus(id, s, Number(amt), ref || undefined);
-    if (r.error) setErr(r.error); else { setErr(""); router.refresh(); }
+    if (r.error) setErr(r.error); else { setErr(""); setInfo(r.notice ?? ""); router.refresh(); }
   });
   return (
     <div className="space-y-2">
@@ -27,6 +28,7 @@ export function PurchaseActions({ id, status, amount }: { id: string; status: st
         {status === "paid" && <button disabled={pending} className="btn-outline btn-sm" onClick={() => confirm("Tarik balik akses & tandakan dikembalikan?") && run("refunded")}>Refund / tarik balik</button>}
       </div>
       {err && <p className="text-xs text-red-600">{err}</p>}
+      {info && <p className={`text-xs ${info.includes("tidak dihantar") ? "text-amber-600" : "text-emerald-600"}`}>{info}</p>}
     </div>
   );
 }
@@ -40,7 +42,7 @@ export function GrantForm({ users, items }: { users: { id: string; label: string
   return (
     <form className="card space-y-4 p-6" onSubmit={(e) => { e.preventDefault(); start(async () => {
       const r = await grantAccess(user, type, item, Number(amount) || 0, notes);
-      setMsg(r.error ?? "Akses diberikan."); if (r.ok) { setItem(""); router.refresh(); } }); }}>
+      setMsg(r.error ?? r.notice ?? "Akses diberikan."); if (r.ok) { setItem(""); router.refresh(); } }); }}>
       <h2 className="text-lg">Beri akses secara manual</h2>
       <p className="text-sm text-navy/60">Untuk bayaran di luar sistem (cth. pindahan bank) atau akses percuma khas. Rekod 'paid' dicipta supaya akses sah.</p>
       <div className="grid gap-3 sm:grid-cols-2">
