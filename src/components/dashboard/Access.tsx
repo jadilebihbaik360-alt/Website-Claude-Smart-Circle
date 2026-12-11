@@ -42,7 +42,7 @@ export async function VideoBlock({ item, type, userId }: {
     const src = await signedUrl(supabase, item.video_path);
     if (src) embed = { kind: "file" as const, src };
   } else if (item.video_url) embed = parseVideoUrl(item.video_url);
-  if (!embed) return <div className="card p-8 text-center text-sm text-navy/55">Video belum tersedia.</div>;
+  if (!embed) return <div className="card p-8 text-center text-sm text-navy/55">Video akan datang, stay tuned!</div>;
   const { data: prog } = await supabase.from("class_progress").select("position_seconds,completed")
     .eq("user_id", userId).eq("item_type", type).eq("item_id", item.id).maybeSingle();
   const start = prog && !prog.completed ? Number(prog.position_seconds) : 0;

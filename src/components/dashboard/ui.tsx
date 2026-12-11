@@ -43,8 +43,14 @@ export function Thumb({ src, locked, icon }: { src?: string | null; locked?: boo
   );
 }
 
-export function Empty({ children }: { children: React.ReactNode }) {
-  return <div className="card border-dashed p-10 text-center text-sm text-navy/55">{children}</div>;
+export function Empty({ children }: { children?: React.ReactNode }) {
+  return (
+    <div className="card border-dashed p-10 text-center">
+      <p className="text-2xl">🚀</p>
+      <p className="mt-2 font-bold text-navy">Akan datang, stay tuned!</p>
+      <p className="mt-1 text-sm text-navy/55">{children ?? "Kandungan sedang disiapkan. Nantikan tidak lama lagi."}</p>
+    </div>
+  );
 }
 
 export function NotApproved() {

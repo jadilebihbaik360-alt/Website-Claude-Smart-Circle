@@ -38,7 +38,7 @@ export default async function CommunityPage() {
           </section>
           <section>
             <h2 className="mb-3 text-lg">Pengumuman & kelas akan datang</h2>
-            {list.length === 0 ? <Empty>Tiada pengumuman buat masa ini.</Empty> : (
+            {list.length === 0 ? <Empty>Pengumuman akan dipaparkan di sini.</Empty> : (
               <div className="space-y-3">
                 {[...upcoming, ...others].map((a) => (
                   <div key={a.id} className="card p-5">

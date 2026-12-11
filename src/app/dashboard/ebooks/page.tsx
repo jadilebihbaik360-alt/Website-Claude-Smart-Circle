@@ -23,7 +23,7 @@ export default async function EbooksPage({ searchParams }: { searchParams: Promi
     <>
       <PageTitle title="eBook & Digital Guide">Koleksi panduan digital. Harga sumbangan bermula RM5 — bayaran mengikut kemampuan anda.</PageTitle>
       <CategoryChips base="/dashboard/ebooks" categories={categories} active={cat} />
-      {rows.length === 0 ? <Empty>Belum ada eBook diterbitkan.</Empty> : (
+      {rows.length === 0 ? <Empty>eBook sedang disiapkan.</Empty> : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {rows.map((e) => (
             <Link key={e.id} href={`/dashboard/ebooks/${e.id}`} className="card card-hover p-3">

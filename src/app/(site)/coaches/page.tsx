@@ -46,7 +46,7 @@ export default async function CoachesPage() {
               </article>
             );
           })}
-          {coaches.length === 0 && <p className="text-sm text-navy/50">Maklumat coach akan dipaparkan di sini.</p>}
+          {coaches.length === 0 && <p className="text-sm text-navy/50">Akan datang, stay tuned!</p>}
         </div>
       </section>
     </>

@@ -82,7 +82,7 @@ export default async function ServicesPage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {coaching.map((x) => <ServiceCard key={x.id} svc={x} coach={x.coach_id ? byId.get(x.coach_id) : undefined} priceNote={s.price_note} fallbackPhone={s.general_whatsapp} />)}
           </div>
-          {coaching.length === 0 && <p className="mt-8 text-sm text-navy/50">Senarai coaching akan dipaparkan di sini.</p>}
+          {coaching.length === 0 && <p className="mt-8 text-sm text-navy/50">Akan datang, stay tuned!</p>}
         </div>
       </section>
 
@@ -94,7 +94,7 @@ export default async function ServicesPage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {product.map((x) => <ServiceCard key={x.id} svc={x} coach={x.coach_id ? byId.get(x.coach_id) : undefined} priceNote={s.price_note} fallbackPhone={s.general_whatsapp} />)}
           </div>
-          {product.length === 0 && <p className="mt-8 text-sm text-navy/50">Senarai servis akan dipaparkan di sini.</p>}
+          {product.length === 0 && <p className="mt-8 text-sm text-navy/50">Akan datang, stay tuned!</p>}
         </div>
       </section>
     </>

@@ -29,7 +29,7 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
     <>
       <PageTitle title="Kelas & Rakaman">Tonton semula kelas yang pernah dijalankan. Tontonan anda disimpan supaya boleh disambung.</PageTitle>
       <CategoryChips base="/dashboard/classes" categories={categories} active={cat} />
-      {rows.length === 0 ? <Empty>Belum ada rakaman kelas dalam kategori ini.</Empty> : (
+      {rows.length === 0 ? <Empty>Rakaman kelas sedang disiapkan.</Empty> : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((c) => {
             const p = progress.get(c.id);

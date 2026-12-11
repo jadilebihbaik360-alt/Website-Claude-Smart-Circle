@@ -24,7 +24,7 @@ export default async function TutorialsPage({ searchParams }: { searchParams: Pr
     <>
       <PageTitle title="Tutorial & Learning Center">Panduan langkah demi langkah — Claude, Claude Code, GitHub, AI Video Editing dan Website Development.</PageTitle>
       <CategoryChips base="/dashboard/tutorials" categories={categories} active={cat} />
-      {rows.length === 0 ? <Empty>Belum ada tutorial dalam kategori ini.</Empty> : (
+      {rows.length === 0 ? <Empty>Tutorial sedang disiapkan.</Empty> : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((t) => (
             <Link key={t.id} href={`/dashboard/tutorials/${t.id}`} className="card card-hover p-3">

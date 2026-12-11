@@ -26,6 +26,14 @@ export function PromptBrowser({ prompts, categories, pay, userId, pendingMap, ap
 
   const chip = (on: boolean) => cn("rounded-full px-4 py-2 text-sm font-semibold transition", on ? "bg-navy text-white" : "bg-white text-navy/70 ring-1 ring-navy/10 hover:ring-navy/30");
 
+  if (prompts.length === 0) return (
+    <div className="card border-dashed p-10 text-center">
+      <p className="text-2xl">🚀</p>
+      <p className="mt-2 font-bold text-navy">Akan datang, stay tuned!</p>
+      <p className="mt-1 text-sm text-navy/55">Bank Prompt sedang disiapkan. Nantikan tidak lama lagi.</p>
+    </div>
+  );
+
   return (
     <>
       <div className="relative mb-4">
@@ -38,7 +46,7 @@ export function PromptBrowser({ prompts, categories, pay, userId, pendingMap, ap
       </div>
 
       {list.length === 0 ? (
-        <div className="card border-dashed p-10 text-center text-sm text-navy/55">Tiada prompt dijumpai.</div>
+        <div className="card border-dashed p-10 text-center text-sm text-navy/55">Tiada prompt sepadan dengan carian anda.</div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => (
