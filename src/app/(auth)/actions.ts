@@ -48,7 +48,11 @@ export async function register(_: FormState, fd: FormData): Promise<FormState> {
     email: d.email, password: d.password,
     options: { data: { full_name: d.full_name, phone: d.phone }, emailRedirectTo: `${await origin()}/auth/callback` },
   });
-  if (error) return { error: error.message.includes("registered") ? "E-mel ini sudah didaftarkan." : "Pendaftaran gagal. Cuba lagi." };
+  if (error) {
+    if (error.message.includes("registered")) return { error: "E-mel ini sudah didaftarkan." };
+    if (error.status === 429 || /rate limit/i.test(error.message)) return { error: "Terlalu banyak percubaan / had e-mel dicapai. Tunggu beberapa minit dan cuba lagi." };
+    return { error: `Pendaftaran gagal (${error.status ?? ""} ${error.code ?? ""}: ${error.message})` };
+  }
   if (data.session) redirect("/dashboard");
   return { ok: "Pendaftaran berjaya. Sila semak e-mel anda untuk mengesahkan akaun, kemudian log masuk." };
 }
