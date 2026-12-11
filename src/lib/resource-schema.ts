@@ -21,12 +21,12 @@ export function parsePayload(
     const visible = isVisible(f, raw);
     const v = raw[f.name];
     const fail = (m: string) => { errors[f.name] = m; };
-    const str = typeof v === "string" ? v.trim() : "";
+    const str = typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "";
 
     switch (f.type) {
       case "checkbox": data[f.name] = v === true || v === "true"; break;
       case "number": {
-        if (str === "" || v === null || v === undefined) { if (f.required && visible) fail("Wajib diisi"); data[f.name] = null; break; }
+        if (str === "" || v === null || v === undefined) { if (f.required && visible) fail("Wajib diisi"); data[f.name] = f.name === "sort_order" ? 0 : null; break; }
         const n = Number(v);
         if (!Number.isFinite(n) || n < 0 || n > 10_000_000) fail("Nombor tidak sah"); else data[f.name] = n;
         if (f.name === "sort_order" && Number.isFinite(n)) data[f.name] = Math.trunc(n);
