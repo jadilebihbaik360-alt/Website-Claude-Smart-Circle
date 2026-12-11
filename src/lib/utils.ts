@@ -40,14 +40,16 @@ export function initials(name?: string | null) {
 
 export type VideoEmbed =
   | { kind: "youtube"; id: string }
-  | { kind: "vimeo"; src: string }
+  | { kind: "iframe"; src: string }
   | { kind: "file"; src: string };
 
 export function parseVideoUrl(url: string): VideoEmbed {
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   if (yt) return { kind: "youtube", id: yt[1] };
   const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vm) return { kind: "vimeo", src: `https://player.vimeo.com/video/${vm[1]}` };
+  if (vm) return { kind: "iframe", src: `https://player.vimeo.com/video/${vm[1]}` };
+  const gd = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if (gd) return { kind: "iframe", src: `https://drive.google.com/file/d/${gd[1]}/preview` };
   return { kind: "file", src: url };
 }
 

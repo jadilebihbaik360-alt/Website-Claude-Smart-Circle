@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { ItemType } from "@/types/db";
 import type { VideoEmbed } from "@/lib/utils";
@@ -12,6 +12,7 @@ type Props = { userId: string; type: Extract<ItemType, "class" | "tutorial">; id
 export function VideoPlayer({ userId, type, id, embed, start, title }: Props) {
   const supabase = useRef(createClient()).current;
   const last = useRef(0);
+  const [failed, setFailed] = useState(false);
 
   function save(pos: number, completed = false, force = false) {
     const now = Date.now();
@@ -55,16 +56,25 @@ export function VideoPlayer({ userId, type, id, embed, start, title }: Props) {
 
   const box = "relative aspect-video w-full overflow-hidden rounded-2xl bg-navy shadow-soft";
   if (embed.kind === "youtube") return <div className={box}><div ref={ytRef} className="absolute inset-0 h-full w-full" title={title} /></div>;
-  if (embed.kind === "vimeo") {
+  if (embed.kind === "iframe") {
     return (
       <div className={box}>
         <iframe src={embed.src} title={title} className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
       </div>
     );
   }
+  if (failed) {
+    return (
+      <div className="card space-y-3 p-6 text-sm">
+        <p className="font-semibold text-red-600">Video tidak dapat dimainkan.</p>
+        <p className="text-navy/70">Pautan mungkin bukan fail video terus, atau format fail tidak disokong pelayar (guna MP4/H.264). Untuk YouTube, Vimeo dan Google Drive, tampal pautan kongsi biasa.</p>
+        <a href={embed.src} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm">Cuba buka dalam tab baharu</a>
+      </div>
+    );
+  }
   return (
     <div className={box}>
-      <video
+      <video onError={() => setFailed(true)}
         src={embed.src} controls playsInline preload="metadata" className="h-full w-full" controlsList="nodownload"
         onLoadedMetadata={(e) => { if (start > 0 && start < e.currentTarget.duration - 5) e.currentTarget.currentTime = start; }}
         onTimeUpdate={(e) => save(e.currentTarget.currentTime)}
