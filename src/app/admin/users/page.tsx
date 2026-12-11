@@ -11,7 +11,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
   const me = await requireRole(["super_admin"], "/admin/users");
   const { status, q } = await searchParams;
   const supabase = await createClient();
-  let query = supabase.from("profiles").select("id,full_name,email,phone,role,status,created_at").order("created_at", { ascending: false }).limit(300);
+  let query = supabase.from("profiles").select("id,full_name,email,phone,role,status,is_premium,created_at").order("created_at", { ascending: false }).limit(300);
   if (status && ["pending", "active", "suspended"].includes(status)) query = query.eq("status", status);
   if (q) { const t = q.replace(/[%,()]/g, " ").trim(); if (t) query = query.or(`full_name.ilike.%${t}%,email.ilike.%${t}%`); }
   const { data } = await query;
@@ -27,10 +27,10 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
         <form className="ml-auto flex gap-2"><input name="q" defaultValue={q} placeholder="Cari nama / e-mel" className="input !py-2 w-56" aria-label="Cari pengguna" /><button className="btn-navy btn-sm">Cari</button></form>
       </div>
       <div className="card overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="border-b border-navy/10 bg-mist/60 text-xs uppercase tracking-wide text-navy/50"><tr><th className="px-4 py-3">Pengguna</th><th className="px-3">Peranan</th><th className="px-3">Status</th><th /></tr></thead>
+        <table className="w-full min-w-[720px] text-left text-sm">
+          <thead className="border-b border-navy/10 bg-mist/60 text-xs uppercase tracking-wide text-navy/50"><tr><th className="px-4 py-3">Pengguna</th><th className="px-3">Peranan</th><th className="px-3">Status</th><th className="px-3">Premium</th><th /></tr></thead>
           <tbody>{(data ?? []).map((u) => <UserRow key={u.id} user={u} isSelf={u.id === me.id} />)}
-            {(data ?? []).length === 0 && <tr><td colSpan={4} className="px-4 py-10 text-center text-navy/50">Tiada pengguna.</td></tr>}</tbody>
+            {(data ?? []).length === 0 && <tr><td colSpan={5} className="px-4 py-10 text-center text-navy/50">Tiada pengguna.</td></tr>}</tbody>
         </table>
       </div>
     </>

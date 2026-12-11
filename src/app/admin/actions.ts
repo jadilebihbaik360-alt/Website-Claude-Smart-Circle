@@ -7,7 +7,7 @@ import { requireProfile, STAFF_ROLES } from "@/lib/auth";
 import { getResource } from "@/lib/resources";
 import { parsePayload } from "@/lib/resource-schema";
 import { SETTING_DEFS, getSettings } from "@/lib/settings";
-import { sendMail, approvalEmail } from "@/lib/mail";
+import { sendMail, approvalEmail, premiumEmail } from "@/lib/mail";
 
 export type SaveResult = { ok?: boolean; error?: string; notice?: string; errors?: Record<string, string> };
 
@@ -82,19 +82,20 @@ async function superOnly() {
   return p;
 }
 
-export async function updateUser(userId: string, role: string, status: string): Promise<SaveResult> {
+export async function updateUser(userId: string, role: string, status: string, isPremium = false): Promise<SaveResult> {
   const me = await superOnly();
   const parsed = z.object({
     userId: z.string().uuid(),
     role: z.enum(["super_admin", "content_manager", "coach", "member"]),
     status: z.enum(["pending", "active", "suspended"]),
-  }).safeParse({ userId, role, status });
+    isPremium: z.boolean(),
+  }).safeParse({ userId, role, status, isPremium });
   if (!parsed.success) return { error: "Data tidak sah." };
   if (parsed.data.userId === me.id && (parsed.data.role !== "super_admin" || parsed.data.status !== "active"))
     return { error: "Anda tidak boleh menurunkan peranan / menggantung akaun sendiri." };
   const supabase = await createClient();
-  const { data: before } = await supabase.from("profiles").select("status, email, full_name").eq("id", parsed.data.userId).maybeSingle();
-  const { error } = await supabase.from("profiles").update({ role: parsed.data.role, status: parsed.data.status }).eq("id", parsed.data.userId);
+  const { data: before } = await supabase.from("profiles").select("status, email, full_name, is_premium").eq("id", parsed.data.userId).maybeSingle();
+  const { error } = await supabase.from("profiles").update({ role: parsed.data.role, status: parsed.data.status, is_premium: parsed.data.isPremium }).eq("id", parsed.data.userId);
   if (error) return { error: "Gagal mengemas kini pengguna." };
   revalidatePath("/admin/users");
   // Auto e-mel makluman apabila akaun BARU diluluskan (pending -> active)
@@ -104,6 +105,11 @@ export async function updateUser(userId: string, role: string, status: string): 
     const r = await sendMail({ to: before.email, ...m });
     if (!r.sent) return { ok: true, notice: `Diluluskan, tetapi e-mel makluman tidak dihantar (${r.reason}).` };
     return { ok: true, notice: "Diluluskan & e-mel makluman dihantar." };
+  }
+  if (!before?.is_premium && parsed.data.isPremium && before?.email) {
+    const s = await getSettings();
+    const r = await sendMail({ to: before.email, ...premiumEmail(s, before.full_name ?? "") });
+    return { ok: true, notice: r.sent ? "Disimpan & e-mel Premium dihantar." : `Disimpan, tetapi e-mel tidak dihantar (${r.reason}).` };
   }
   return { ok: true };
 }

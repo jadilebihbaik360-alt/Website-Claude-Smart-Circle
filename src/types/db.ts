@@ -6,7 +6,7 @@ export type ItemType = "class" | "ebook" | "prompt" | "tutorial";
 
 export interface Profile {
   id: string; email: string | null; full_name: string | null; phone: string | null;
-  avatar_url: string | null; role: Role; status: MemberStatus; created_at: string;
+  avatar_url: string | null; role: Role; status: MemberStatus; is_premium: boolean; created_at: string;
 }
 export interface Category { id: string; type: ItemType; name: string; slug: string; sort_order: number }
 

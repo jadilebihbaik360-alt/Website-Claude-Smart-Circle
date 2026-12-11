@@ -19,9 +19,15 @@ export async function AccessPanel({ item, type, profile, children }: {
   const [s, purchases] = await Promise.all([getSettings(), myPurchases(supabase, profile.id)]);
   const pending = pendingFor(purchases, type, item.id);
   return (
+    <>
+    <div className="mb-4 rounded-xl border border-brand/30 bg-brand/5 p-4 text-sm text-navy/80">
+      <b>Kandungan Premium.</b> Pelanggan servis one-to-one (Personal Class) mendapat akses automatik ke semua kandungan premium.
+      Berminat? Lihat <a href="/services" className="font-semibold text-brand-dark underline">Servis &amp; Coaching</a>.
+    </div>
     <PurchaseBox type={type} id={item.id} title={item.title} priceMode={item.price_mode} price={item.price}
       pending={pending ? { id: pending.id, amount: Number(pending.amount), hasProof: !!pending.proof_path } : undefined}
       pay={payInfo(s)} userId={profile.id} />
+    </>
   );
 }
 

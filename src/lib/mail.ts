@@ -41,3 +41,19 @@ ${s.site_name}
 `,
   };
 }
+
+export function premiumEmail(s: Settings, name: string) {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "";
+  return {
+    subject: `Anda kini Ahli Premium – ${s.site_name}`,
+    text: `Salam ${name || "ahli"},
+
+Terima kasih kerana melanggan servis one-to-one kami. Akaun anda kini ditandakan sebagai AHLI PREMIUM.
+Semua kandungan premium (kelas, eBook, prompt, tutorial) telah dibuka untuk anda.
+
+Log masuk: ${site}/login
+
+${s.site_name}
+`,
+  };
+}
