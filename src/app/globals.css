@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-navy antialiased font-sans; }
+  h1, h2, h3, h4 { @apply font-bold tracking-tight text-navy; }
+  ::selection { background: #E87932; color: white; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-brand text-white shadow-soft hover:bg-brand-dark hover:-translate-y-0.5; }
+  .btn-navy { @apply btn bg-navy text-white hover:bg-navy-700 hover:-translate-y-0.5; }
+  .btn-outline { @apply btn border border-navy/15 bg-white text-navy hover:border-navy/40 hover:bg-mist; }
+  .btn-light { @apply btn bg-white text-navy hover:bg-sky-50; }
+  .btn-ghost { @apply btn text-navy hover:bg-navy/5; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3.5 py-2 text-xs rounded-lg; }
+  .card { @apply rounded-2xl border border-navy/[0.07] bg-white shadow-card; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:shadow-soft; }
+  .input { @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-2.5 text-sm text-navy placeholder:text-navy/40 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-mist; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-navy; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-600; }
+  .badge-orange { @apply badge bg-brand-light text-brand-dark; }
+  .badge-navy { @apply badge bg-navy text-white; }
+  .badge-green { @apply badge bg-emerald-100 text-emerald-700; }
+  .badge-red { @apply badge bg-red-100 text-red-700; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-brand; }
+  .prose-cs { @apply text-[15px] leading-7 text-navy/80; }
+  .prose-cs h1, .prose-cs h2, .prose-cs h3 { @apply mt-6 mb-2 text-navy; }
+  .prose-cs h2 { @apply text-xl; } .prose-cs h3 { @apply text-lg; }
+  .prose-cs p { @apply my-3; }
+  .prose-cs ul { @apply my-3 list-disc pl-6; } .prose-cs ol { @apply my-3 list-decimal pl-6; }
+  .prose-cs li { @apply my-1; }
+  .prose-cs a { @apply text-brand-dark underline; }
+  .prose-cs code { @apply rounded bg-mist px-1.5 py-0.5 text-[13px]; }
+  .prose-cs pre { @apply my-3 overflow-x-auto rounded-xl bg-navy p-4 text-sm text-white; }
+  .prose-cs pre code { @apply bg-transparent p-0 text-white; }
+  .grid-bg {
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}

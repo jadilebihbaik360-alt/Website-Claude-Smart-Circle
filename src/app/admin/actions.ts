@@ -1,0 +1,143 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+import { requireProfile, STAFF_ROLES } from "@/lib/auth";
+import { getResource } from "@/lib/resources";
+import { parsePayload } from "@/lib/resource-schema";
+import { SETTING_DEFS } from "@/lib/settings";
+
+export type SaveResult = { ok?: boolean; error?: string; errors?: Record<string, string> };
+
+async function ownCoachIds(supabase: Awaited<ReturnType<typeof createClient>>, uid: string) {
+  const { data } = await supabase.from("coaches").select("id").eq("user_id", uid);
+  return (data ?? []).map((c) => c.id as string);
+}
+
+export async function saveRecord(resourceKey: string, id: string, isNew: boolean, raw: Record<string, unknown>): Promise<SaveResult> {
+  const res = getResource(resourceKey);
+  if (!res || !z.string().uuid().safeParse(id).success) return { error: "Permintaan tidak sah." };
+  const profile = await requireProfile("/admin");
+  if (!res.roles.includes(profile.role)) return { error: "Anda tidak dibenarkan." };
+  const isStaff = STAFF_ROLES.includes(profile.role);
+  const isSuper = profile.role === "super_admin";
+  if (isNew && profile.role === "coach" && !res.coachCanCreate) return { error: "Anda tidak dibenarkan menambah rekod ini." };
+
+  const parsed = parsePayload(res, id, raw, { isStaff: isStaff || (isSuper) });
+  if (!parsed.data) return { errors: parsed.errors, error: "Sila semak medan yang ditanda." };
+  const data = parsed.data;
+  const supabase = await createClient();
+
+  if (profile.role === "coach" && res.scope === "coach_service") {
+    const mine = await ownCoachIds(supabase, profile.id);
+    if (mine.length === 0) return { error: "Profil coach anda belum dipautkan oleh admin." };
+    if (isNew) data.coach_id = mine[0];
+    delete data.sort_order;
+  }
+  if (res.scope === "owner" && isNew) data.owner_id = profile.id;
+
+  const { error } = isNew
+    ? await supabase.from(res.table).insert({ id, ...data })
+    : await supabase.from(res.table).update(data).eq("id", id);
+  if (error) {
+    if (error.code === "23505") return { error: "Rekod dengan nilai ini sudah wujud." };
+    return { error: error.code === "42501" ? "Anda tidak dibenarkan mengubah rekod ini." : "Gagal menyimpan. Cuba lagi." };
+  }
+  revalidatePath(`/admin/${res.key}`);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deleteRecord(resourceKey: string, id: string): Promise<SaveResult> {
+  const res = getResource(resourceKey);
+  if (!res || !z.string().uuid().safeParse(id).success) return { error: "Permintaan tidak sah." };
+  const profile = await requireProfile("/admin");
+  if (!res.roles.includes(profile.role)) return { error: "Anda tidak dibenarkan." };
+  if (profile.role === "coach" && res.scope === "coach_self") return { error: "Coach tidak boleh memadam profil." };
+  const supabase = await createClient();
+
+  // Padam fail storan berkaitan (best-effort) sebelum rekod dipadam
+  const { data: row } = await supabase.from(res.table).select("*").eq("id", id).maybeSingle();
+  if (!row) return { error: "Rekod tidak dijumpai atau tiada kebenaran." };
+  const { error } = await supabase.from(res.table).delete().eq("id", id);
+  if (error) return { error: "Gagal memadam. Rekod mungkin mempunyai kebergantungan." };
+
+  for (const f of res.fields) {
+    const v = (row as Record<string, unknown>)[f.name];
+    const paths = (f.type === "images" ? (v as string[]) : [v as string]).filter((p) => typeof p === "string" && p.startsWith(`${res.prefix}/`));
+    if (paths.length) await supabase.storage.from(f.type === "file" ? "protected-media" : "public-media").remove(paths);
+  }
+  revalidatePath(`/admin/${res.key}`);
+  return { ok: true };
+}
+
+// ---------- Super Admin ----------
+async function superOnly() {
+  const p = await requireProfile("/admin");
+  if (p.role !== "super_admin") throw new Error("forbidden");
+  return p;
+}
+
+export async function updateUser(userId: string, role: string, status: string): Promise<SaveResult> {
+  const me = await superOnly();
+  const parsed = z.object({
+    userId: z.string().uuid(),
+    role: z.enum(["super_admin", "content_manager", "coach", "member"]),
+    status: z.enum(["pending", "active", "suspended"]),
+  }).safeParse({ userId, role, status });
+  if (!parsed.success) return { error: "Data tidak sah." };
+  if (parsed.data.userId === me.id && (parsed.data.role !== "super_admin" || parsed.data.status !== "active"))
+    return { error: "Anda tidak boleh menurunkan peranan / menggantung akaun sendiri." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update({ role: parsed.data.role, status: parsed.data.status }).eq("id", parsed.data.userId);
+  if (error) return { error: "Gagal mengemas kini pengguna." };
+  revalidatePath("/admin/users");
+  return { ok: true };
+}
+
+export async function setPurchaseStatus(purchaseId: string, status: string, amount?: number, reference?: string): Promise<SaveResult> {
+  await superOnly();
+  const parsed = z.object({
+    id: z.string().uuid(), status: z.enum(["pending", "paid", "failed", "refunded"]),
+    amount: z.number().min(0).max(1_000_000).optional(), reference: z.string().max(200).optional(),
+  }).safeParse({ id: purchaseId, status, amount, reference });
+  if (!parsed.success) return { error: "Data tidak sah." };
+  const supabase = await createClient();
+  const patch: Record<string, unknown> = { status: parsed.data.status, paid_at: parsed.data.status === "paid" ? new Date().toISOString() : null };
+  if (parsed.data.amount !== undefined) patch.amount = parsed.data.amount;
+  if (parsed.data.reference) patch.provider_ref = parsed.data.reference;
+  const { error } = await supabase.from("purchases").update(patch).eq("id", parsed.data.id);
+  if (error) return { error: error.code === "23505" ? "Pengguna ini sudah mempunyai rekod 'paid' untuk item tersebut." : "Gagal mengemas kini." };
+  revalidatePath("/admin/payments");
+  return { ok: true };
+}
+
+export async function grantAccess(userId: string, itemType: string, itemId: string, amount: number, notes: string): Promise<SaveResult> {
+  await superOnly();
+  const parsed = z.object({
+    userId: z.string().uuid(), itemType: z.enum(["class", "ebook", "prompt", "tutorial"]), itemId: z.string().uuid(),
+    amount: z.number().min(0).max(1_000_000), notes: z.string().max(300),
+  }).safeParse({ userId, itemType, itemId, amount, notes });
+  if (!parsed.success) return { error: "Sila lengkapkan pengguna dan item." };
+  const supabase = await createClient();
+  const d = parsed.data;
+  const { error } = await supabase.from("purchases").insert({
+    user_id: d.userId, item_type: d.itemType, item_id: d.itemId, amount: d.amount, status: "paid",
+    provider: "manual", notes: d.notes || "Akses diberikan oleh admin", paid_at: new Date().toISOString(),
+  });
+  if (error) return { error: error.code === "23505" ? "Pengguna ini sudah mempunyai akses berbayar." : "Gagal memberi akses." };
+  revalidatePath("/admin/payments");
+  return { ok: true };
+}
+
+export async function saveSettings(values: Record<string, string>): Promise<SaveResult> {
+  await superOnly();
+  const allowed = new Set(SETTING_DEFS.map((d) => d.key));
+  const rows = Object.entries(values).filter(([k]) => allowed.has(k)).map(([key, value]) => ({ key, value: String(value).slice(0, 20000), updated_at: new Date().toISOString() }));
+  const supabase = await createClient();
+  const { error } = await supabase.from("site_settings").upsert(rows);
+  if (error) return { error: "Gagal menyimpan tetapan." };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
