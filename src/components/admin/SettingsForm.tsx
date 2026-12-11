@@ -2,6 +2,8 @@
 import { useState, useTransition } from "react";
 import { saveSettings } from "@/app/admin/actions";
 import type { SettingDef } from "@/lib/settings";
+import { FileField } from "./FileField";
+import { publicUrl } from "@/lib/utils";
 
 export function SettingsForm({ defs, values }: { defs: SettingDef[]; values: Record<string, string> }) {
   const [v, setV] = useState(values);
@@ -20,7 +22,12 @@ export function SettingsForm({ defs, values }: { defs: SettingDef[]; values: Rec
               ) : (
                 <>
                   <label htmlFor={d.key} className="label">{d.label}</label>
-                  {d.type === "textarea"
+                  {d.type === "image" ? (
+                    <div>
+                      {v[d.key] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={publicUrl(v[d.key])} alt="" className="mb-3 max-h-64 rounded-xl ring-1 ring-navy/10" />}
+                      <FileField kind="image" prefix="settings" recordId="site" value={null} onChange={(x) => x && setV({ ...v, [d.key]: x as string })} />
+                    </div>
+                  ) : d.type === "textarea"
                     ? <textarea id={d.key} className="input" rows={4} value={v[d.key] ?? ""} onChange={(e) => setV({ ...v, [d.key]: e.target.value })} />
                     : <input id={d.key} type={d.type === "url" ? "url" : "text"} className="input" value={v[d.key] ?? ""} onChange={(e) => setV({ ...v, [d.key]: e.target.value })} />}
                 </>

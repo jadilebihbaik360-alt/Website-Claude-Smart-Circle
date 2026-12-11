@@ -47,5 +47,5 @@ export interface Announcement {
 export interface Purchase {
   id: string; user_id: string; item_type: ItemType; item_id: string; amount: number;
   status: "pending" | "paid" | "failed" | "refunded"; provider: string;
-  provider_ref: string | null; notes: string | null; paid_at: string | null; created_at: string;
+  provider_ref: string | null; proof_path: string | null; notes: string | null; paid_at: string | null; created_at: string;
 }

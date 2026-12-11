@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { getSettings } from "@/lib/settings";
+import { getSettings, payInfo } from "@/lib/settings";
 import { myPurchases, pendingFor, signedUrl } from "@/lib/content";
 import { parseVideoUrl } from "@/lib/utils";
 import { PurchaseBox } from "./PurchaseBox";
@@ -20,8 +20,8 @@ export async function AccessPanel({ item, type, profile, children }: {
   const pending = pendingFor(purchases, type, item.id);
   return (
     <PurchaseBox type={type} id={item.id} title={item.title} priceMode={item.price_mode} price={item.price}
-      pending={!!pending} pendingAmount={pending ? Number(pending.amount) : undefined}
-      instructions={s.payment_instructions} contactWhatsapp={s.payment_contact_whatsapp || s.general_whatsapp} />
+      pending={pending ? { id: pending.id, amount: Number(pending.amount), hasProof: !!pending.proof_path } : undefined}
+      pay={payInfo(s)} userId={profile.id} />
   );
 }
 

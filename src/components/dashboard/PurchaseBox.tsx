@@ -1,32 +1,31 @@
 "use client";
-import { useActionState } from "react";
-import { Lock, Hourglass } from "lucide-react";
+import { useActionState, useRef, useState } from "react";
+import { Lock, Upload, CheckCircle2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import { requestPurchase, type PurchaseState } from "@/app/dashboard/actions";
+import { requestPurchase, submitProof, type PurchaseState } from "@/app/dashboard/actions";
+import { createClient } from "@/lib/supabase/client";
+import { CopyButton } from "./CopyButton";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { publicUrl } from "@/lib/utils";
+import type { PayInfo } from "@/lib/settings";
 import type { ItemType } from "@/types/db";
 
-export function PurchaseBox({ type, id, priceMode, price, pending, pendingAmount, instructions, contactWhatsapp, title }: {
+export type PendingInfo = { id: string; amount: number; hasProof: boolean };
+
+export function PurchaseBox({ type, id, priceMode, price, pending, pay, userId, title }: {
   type: ItemType; id: string; priceMode: "fixed" | "pwyw"; price: number | null;
-  pending: boolean; pendingAmount?: number; instructions: string; contactWhatsapp: string; title: string;
+  pending?: PendingInfo; pay: PayInfo; userId: string; title: string;
 }) {
   const [state, action, busy] = useActionState<PurchaseState, FormData>(requestPurchase, {});
-  const requested = pending || state.ok;
+  const purchaseId = pending?.id ?? state.purchaseId;
+  const amountDue = pending?.amount ?? state.amount;
   const min = Number(price ?? 0);
 
   return (
     <div className="card border-brand/30 bg-gradient-to-br from-brand-light/60 to-white p-6">
-      <div className="flex items-center gap-2 text-sm font-bold text-brand-dark">
-        {requested ? <Hourglass size={16} /> : <Lock size={16} />} Kandungan Premium
-      </div>
-      {requested ? (
-        <div className="mt-3 space-y-3">
-          <p className="text-sm text-navy/75">
-            Permintaan anda{pendingAmount ? ` (RM${pendingAmount})` : ""} telah direkodkan dan <b>menunggu pengesahan bayaran</b>. Akses dibuka selepas admin mengesahkan pembayaran.
-          </p>
-          <div className="prose-cs rounded-xl bg-white p-4 text-sm"><ReactMarkdown>{instructions}</ReactMarkdown></div>
-          <WhatsAppButton phone={contactWhatsapp} text={`Salam, saya telah membuat permintaan untuk "${title}" dan ingin mengesahkan bayaran.`} label="Hubungi untuk pengesahan" className="btn-navy btn-sm" />
-        </div>
+      <div className="flex items-center gap-2 text-sm font-bold text-brand-dark"><Lock size={16} /> Kandungan Premium</div>
+      {purchaseId ? (
+        <PaymentCard purchaseId={purchaseId} amount={amountDue} hasProof={!!pending?.hasProof} pay={pay} userId={userId} title={title} />
       ) : (
         <form action={action} className="mt-3 space-y-3">
           <input type="hidden" name="type" value={type} />
@@ -43,9 +42,70 @@ export function PurchaseBox({ type, id, priceMode, price, pending, pendingAmount
             <p className="text-lg font-bold">RM{min}</p>
           )}
           {state.error && <p className="text-sm text-red-600" role="alert">{state.error}</p>}
-          <button className="btn-primary" disabled={busy}>{busy ? "Menghantar…" : "Minta Akses / Beli"}</button>
+          <button className="btn-primary" disabled={busy}>{busy ? "Menghantar…" : "Teruskan ke pembayaran"}</button>
         </form>
       )}
+    </div>
+  );
+}
+
+function PaymentCard({ purchaseId, amount, hasProof, pay, userId, title }: {
+  purchaseId: string; amount?: number; hasProof: boolean; pay: PayInfo; userId: string; title: string;
+}) {
+  const supabase = useRef(createClient()).current;
+  const [sent, setSent] = useState(hasProof);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  async function upload(file?: File) {
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) { setErr("Fail terlalu besar (maks 8MB)."); return; }
+    if (!/^(image\/|application\/pdf)/.test(file.type)) { setErr("Hanya gambar atau PDF."); return; }
+    setBusy(true); setErr("");
+    const path = `${userId}/${purchaseId}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, "_").slice(-60)}`;
+    const up = await supabase.storage.from("payment-proofs").upload(path, file, { contentType: file.type });
+    if (up.error) { setErr("Muat naik gagal. Cuba lagi."); setBusy(false); return; }
+    const r = await submitProof(purchaseId, path);
+    setBusy(false);
+    if (r.error) setErr(r.error); else setSent(true);
+  }
+
+  return (
+    <div className="mt-3 space-y-4">
+      <p className="text-sm text-navy/75">
+        Jumlah bayaran: <b className="text-lg text-navy">RM{amount ?? "—"}</b>
+      </p>
+      <div className="grid gap-4 rounded-xl bg-white p-4 sm:grid-cols-[1fr_auto]">
+        <dl className="space-y-3 text-sm">
+          <div><dt className="text-xs text-navy/50">Bank</dt><dd className="font-semibold">{pay.bank}</dd></div>
+          <div><dt className="text-xs text-navy/50">Nama akaun</dt><dd className="font-semibold">{pay.accountName}</dd></div>
+          <div><dt className="text-xs text-navy/50">No. akaun</dt>
+            <dd className="flex flex-wrap items-center gap-2 font-semibold tracking-wide">{pay.accountNumber}
+              <CopyButton text={pay.accountNumber} label="Salin" className="btn-outline btn-sm !px-2.5 !py-1" /></dd></div>
+        </dl>
+        {pay.qr && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={publicUrl(pay.qr)} alt="QR pembayaran" className="mx-auto w-44 rounded-xl ring-1 ring-navy/10" />
+        )}
+      </div>
+      {pay.notes && <div className="prose-cs text-sm"><ReactMarkdown>{pay.notes}</ReactMarkdown></div>}
+
+      {sent ? (
+        <p className="flex items-start gap-2 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">
+          <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> Bukti pembayaran telah dihantar. Akses akan dibuka selepas admin mengesahkan bayaran.
+        </p>
+      ) : (
+        <div className="rounded-xl border border-dashed border-brand/50 bg-white p-4">
+          <p className="text-sm font-semibold">Muat naik bukti pembayaran</p>
+          <p className="mb-3 text-xs text-navy/55">Screenshot / resit (gambar atau PDF).</p>
+          <label className={`btn-primary btn-sm cursor-pointer ${busy ? "pointer-events-none opacity-60" : ""}`}>
+            <Upload size={14} /> {busy ? "Memuat naik…" : "Pilih fail bukti"}
+            <input type="file" hidden accept="image/*,application/pdf" onChange={(e) => upload(e.target.files?.[0])} />
+          </label>
+          {err && <p className="mt-2 text-xs text-red-600" role="alert">{err}</p>}
+        </div>
+      )}
+      <WhatsAppButton phone={pay.whatsapp} text={`Salam, saya telah membuat bayaran untuk "${title}".`} label="Hubungi admin (pilihan)" className="btn-outline btn-sm" />
     </div>
   );
 }

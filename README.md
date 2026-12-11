@@ -18,7 +18,7 @@ Platform komuniti pembelajaran AI: Learning Hub untuk ahli, servis & coaching, d
 
 ## Setup
 1. **Supabase:** buat projek di supabase.com.
-2. SQL Editor → jalankan `supabase/migrations/0001_schema.sql`, kemudian `supabase/seed.sql` (data awal: kategori, 4 coach, servis – placeholder boleh disunting).
+2. SQL Editor → jalankan `supabase/migrations/0001_schema.sql`, `0002_payment_proof.sql`, kemudian `supabase/seed.sql` (data awal: kategori, 4 coach, servis – placeholder boleh disunting).
 3. Authentication → URL Configuration: *Site URL* = URL website anda; *Redirect URLs* tambah `https://DOMAIN/auth/callback`. (Pilihan: matikan "Confirm email" untuk ujian.)
 4. `cp .env.example .env.local` dan isi `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
 5. `npm install && npm run dev` → http://localhost:3000
@@ -31,10 +31,12 @@ Platform komuniti pembelajaran AI: Learning Hub untuk ahli, servis & coaching, d
 ## Pengurusan ahli
 Secara lalai ahli baharu `pending`. Luluskan di **Admin › Pengguna & Akses** (atau hidupkan "Lulus ahli baharu secara automatik" di Tetapan).
 
-## Pembayaran & payment gateway
-- Ahli menekan "Minta Akses / Beli" → rekod `purchases` berstatus `pending` + arahan bayaran (dari Tetapan).
-- Super Admin mengesahkan di **Admin › Bayaran & Akses** (atau beri akses manual). Hanya selepas `paid` kandungan dibuka.
-- **Sambung gateway:** tetapkan `SUPABASE_SERVICE_ROLE_KEY` dan `PAYMENT_WEBHOOK_SECRET`, kemudian gateway/perantara menghantar POST ke `/api/webhooks/payment` (lihat komen dalam `src/app/api/webhooks/payment/route.ts`) dengan tandatangan HMAC-SHA256. Anda perlu menambah langkah mencipta bil/bayaran di gateway pilihan (contoh: ToyyibPay, Billplz, Stripe) dalam `requestPurchase` (`src/app/dashboard/actions.ts`) dan menyesuaikan pengesahan tandatangan mengikut gateway. **Tidak termasuk** integrasi gateway tertentu.
+## Pembayaran (pindahan bank / DuitNow QR – tanpa gateway)
+- Jalankan juga `supabase/migrations/0002_payment_proof.sql` (bucket peribadi `payment-proofs`).
+- Admin › **Tetapan Laman › Pembayaran**: tukar nama bank, nama akaun, no. akaun dan muat naik imej QR. (Lalai: Maybank, AS TechzIT SOLUTION, 509017994268 dan QR DuitNow dalam `public/payment-qr.jpg`.)
+- Ahli menekan "Teruskan ke pembayaran" → melihat jumlah, maklumat bank & QR → **memuat naik bukti pembayaran**.
+- Super Admin menyemak bukti di **Admin › Bayaran & Akses** ("Lihat bukti") dan menekan *Sahkan bayaran*. Hanya selepas itu akses premium dibuka.
+- Endpoint `/api/webhooks/payment` adalah pilihan untuk masa hadapan dan tidak diperlukan.
 
 ## Video & fail besar
 Muat naik terus ke Supabase Storage tertakluk pada had saiz fail pelan anda (percuma: 50MB). Untuk rakaman kelas panjang, gunakan pautan **YouTube (Unlisted) / Vimeo** – disokong dan "sambung tontonan" berfungsi untuk YouTube & fail terus. Nota: pautan YouTube/Vimeo tidak menghalang orang yang mempunyai pautan; untuk perlindungan ketat gunakan muat naik fail.

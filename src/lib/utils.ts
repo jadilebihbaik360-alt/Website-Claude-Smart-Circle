@@ -53,7 +53,7 @@ export function parseVideoUrl(url: string): VideoEmbed {
 
 export function publicUrl(path?: string | null) {
   if (!path) return "";
-  if (/^https?:\/\//.test(path)) return path;
+  if (/^https?:\/\//.test(path) || path.startsWith("/")) return path;
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/public-media/${path}`;
 }
 

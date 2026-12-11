@@ -2,14 +2,15 @@
 import { useMemo, useState } from "react";
 import { Lock, Search, X } from "lucide-react";
 import { CopyButton } from "./CopyButton";
-import { PurchaseBox } from "./PurchaseBox";
+import { PurchaseBox, type PendingInfo } from "./PurchaseBox";
+import type { PayInfo } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { priceLabel } from "@/lib/content";
 import type { Category, PromptRow } from "@/types/db";
 
-export function PromptBrowser({ prompts, categories, instructions, contactWhatsapp, pendingIds, approved }: {
-  prompts: PromptRow[]; categories: Category[]; instructions: string; contactWhatsapp: string;
-  pendingIds: Record<string, number>; approved: boolean;
+export function PromptBrowser({ prompts, categories, pay, userId, pendingMap, approved }: {
+  prompts: PromptRow[]; categories: Category[]; pay: PayInfo; userId: string;
+  pendingMap: Record<string, PendingInfo>; approved: boolean;
 }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("all");
@@ -82,7 +83,7 @@ export function PromptBrowser({ prompts, categories, instructions, contactWhatsa
                 <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Prompt ini dibuka selepas keahlian anda diluluskan oleh admin.</p>
               ) : (
                 <PurchaseBox type="prompt" id={open.id} title={open.title} priceMode={open.price_mode} price={open.price}
-                  pending={open.id in pendingIds} pendingAmount={pendingIds[open.id]} instructions={instructions} contactWhatsapp={contactWhatsapp} />
+                  pending={pendingMap[open.id]} pay={pay} userId={userId} />
               )}
             </div>
           </div>

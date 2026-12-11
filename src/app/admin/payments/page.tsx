@@ -27,6 +27,10 @@ export default async function PaymentsPage() {
   ];
   const title = new Map(items.map((i) => [i.id, i.title]));
   const who = new Map((users ?? []).map((u) => [u.id, `${u.full_name ?? ""} ${u.email ?? ""}`.trim()]));
+  const proofs = new Map<string, string>();
+  for (const r of (pur ?? []) as Purchase[]) {
+    if (r.proof_path) { const { data } = await supabase.storage.from("payment-proofs").createSignedUrl(r.proof_path, 3600); if (data) proofs.set(r.id, data.signedUrl); }
+  }
   const rows = ((pur ?? []) as Purchase[]).sort((a, b) => Number(b.status === "pending") - Number(a.status === "pending"));
 
   return (
@@ -43,7 +47,7 @@ export default async function PaymentsPage() {
                 <td className="px-4 py-3 whitespace-nowrap">{formatDate(r.created_at)}</td>
                 <td className="py-3 pr-3 max-w-[220px] truncate">{who.get(r.user_id) ?? r.user_id}</td>
                 <td className="py-3 pr-3"><span className="badge mr-1 capitalize">{r.item_type}</span>{title.get(r.item_id) ?? "—"}</td>
-                <td className="py-3 pr-3 whitespace-nowrap">{formatRM(r.amount)}<p className="text-[11px] text-navy/40">{r.provider}{r.provider_ref ? ` · ${r.provider_ref}` : ""}</p></td>
+                <td className="py-3 pr-3 whitespace-nowrap">{formatRM(r.amount)}<p className="text-[11px] text-navy/40">{r.provider}{r.provider_ref ? ` · ${r.provider_ref}` : ""}</p>{proofs.get(r.id) ? <a href={proofs.get(r.id)} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-semibold text-brand-dark hover:underline">Lihat bukti ↗</a> : r.status === "pending" ? <p className="mt-1 text-[11px] text-amber-600">Tiada bukti lagi</p> : null}</td>
                 <td className="py-3 pr-3"><span className={PS[r.status][0]}>{PS[r.status][1]}</span></td>
                 <td className="px-4 py-3"><PurchaseActions id={r.id} status={r.status} amount={Number(r.amount)} /></td>
               </tr>

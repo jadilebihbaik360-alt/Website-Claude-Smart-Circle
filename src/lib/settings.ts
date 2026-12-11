@@ -2,7 +2,7 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
 export type SettingDef = {
-  key: string; label: string; group: string; type: "text" | "textarea" | "boolean" | "url";
+  key: string; label: string; group: string; type: "text" | "textarea" | "boolean" | "url" | "image";
   default: string; help?: string;
 };
 
@@ -29,8 +29,12 @@ export const SETTING_DEFS: SettingDef[] = [
   { key: "umrah_whatsapp", label: "Umrah DIY - nombor WhatsApp", group: "Umrah DIY Circle", type: "text", default: "011-2103 0274" },
   { key: "umrah_group_link", label: "Umrah DIY - pautan group (pilihan)", group: "Umrah DIY Circle", type: "url", default: "", help: "Jika diisi, butang akan membuka pautan group ini; jika kosong, membuka WhatsApp ke nombor di atas." },
   { key: "auto_approve_members", label: "Lulus ahli baharu secara automatik", group: "Keahlian", type: "boolean", default: "false", help: "Jika OFF, ahli baharu 'pending' sehingga diluluskan oleh admin (disyorkan: hanya ahli layak mendapat kandungan percuma)." },
-  { key: "payment_instructions", label: "Arahan pembayaran (Markdown)", group: "Keahlian", type: "textarea", default: "Arahan pembayaran akan dikemas kini oleh admin. Selepas permintaan dibuat, hubungi admin untuk pengesahan bayaran.", help: "Dipaparkan selepas ahli membuat permintaan pembelian." },
-  { key: "payment_contact_whatsapp", label: "WhatsApp pengesahan bayaran", group: "Keahlian", type: "text", default: "" },
+  { key: "payment_bank_name", label: "Nama bank", group: "Pembayaran", type: "text", default: "Maybank" },
+  { key: "payment_account_name", label: "Nama akaun", group: "Pembayaran", type: "text", default: "AS TechzIT SOLUTION" },
+  { key: "payment_account_number", label: "No. akaun", group: "Pembayaran", type: "text", default: "509017994268" },
+  { key: "payment_qr_url", label: "QR pembayaran (DuitNow QR)", group: "Pembayaran", type: "image", default: "/payment-qr.jpg", help: "Muat naik imej QR baharu untuk menggantikan yang lalai." },
+  { key: "payment_instructions", label: "Nota tambahan pembayaran (Markdown)", group: "Pembayaran", type: "textarea", default: "Buat pembayaran melalui pindahan bank atau imbas DuitNow QR, kemudian muat naik bukti pembayaran di bawah. Akses dibuka selepas admin mengesahkan." },
+  { key: "payment_contact_whatsapp", label: "WhatsApp pengesahan bayaran (pilihan)", group: "Pembayaran", type: "text", default: "" },
 ];
 
 export type Settings = Record<string, string>;
@@ -45,4 +49,10 @@ export const getSettings = cache(async (): Promise<Settings> => {
     // Supabase belum dikonfigurasi - guna nilai lalai
   }
   return out;
+});
+
+export type PayInfo = { bank: string; accountName: string; accountNumber: string; qr: string; notes: string; whatsapp: string };
+export const payInfo = (s: Settings): PayInfo => ({
+  bank: s.payment_bank_name, accountName: s.payment_account_name, accountNumber: s.payment_account_number,
+  qr: s.payment_qr_url, notes: s.payment_instructions, whatsapp: s.payment_contact_whatsapp || s.general_whatsapp,
 });

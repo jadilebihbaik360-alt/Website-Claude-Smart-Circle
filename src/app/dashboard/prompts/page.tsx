@@ -1,6 +1,6 @@
 import { requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { getSettings } from "@/lib/settings";
+import { getSettings, payInfo } from "@/lib/settings";
 import { categoriesOf, myPurchases } from "@/lib/content";
 import { PageTitle } from "@/components/dashboard/ui";
 import { PromptBrowser } from "@/components/dashboard/PromptBrowser";
@@ -18,12 +18,11 @@ export default async function PromptsPage() {
     getSettings(),
     myPurchases(supabase, profile.id),
   ]);
-  const pendingIds = Object.fromEntries(purchases.filter((p) => p.item_type === "prompt" && p.status === "pending").map((p) => [p.item_id, Number(p.amount)]));
+  const pendingMap = Object.fromEntries(purchases.filter((p) => p.item_type === "prompt" && p.status === "pending").map((p) => [p.item_id, { id: p.id, amount: Number(p.amount), hasProof: !!p.proof_path }]));
   return (
     <>
       <PageTitle title="Bank Prompt">Perpustakaan prompt untuk pelbagai kegunaan. Cari, tapis mengikut kategori dan tekan COPY PROMPT.</PageTitle>
-      <PromptBrowser prompts={(data ?? []) as PromptRow[]} categories={categories} instructions={s.payment_instructions}
-        contactWhatsapp={s.payment_contact_whatsapp || s.general_whatsapp} pendingIds={pendingIds} approved={profile.status === "active" || profile.role !== "member"} />
+      <PromptBrowser prompts={(data ?? []) as PromptRow[]} categories={categories} pay={payInfo(s)} userId={profile.id} pendingMap={pendingMap} approved={profile.status === "active" || profile.role !== "member"} />
     </>
   );
 }

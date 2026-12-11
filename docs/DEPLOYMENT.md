@@ -2,7 +2,7 @@
 
 ## Vercel (disyorkan)
 1. Push repo ke GitHub → Vercel › *Add New Project* › pilih repo (framework Next.js dikesan automatik).
-2. Environment Variables (Production): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` (cth. `https://domain-anda.com`). Untuk webhook bayaran: `SUPABASE_SERVICE_ROLE_KEY`, `PAYMENT_WEBHOOK_SECRET` (jangan tandakan sebagai public).
+2. Environment Variables (Production): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` (cth. `https://domain-anda.com`). Webhook bayaran pilihan sahaja (tidak diperlukan untuk pindahan bank).
 3. Deploy. Tambah domain di *Settings › Domains*.
 4. Supabase › Authentication › URL Configuration: Site URL = domain anda; Redirect URLs: `https://domain-anda.com/auth/callback`.
 5. Supabase › Authentication › SMTP: sediakan SMTP sendiri (e-mel lalai Supabase terhad kadar) supaya e-mel pengesahan & reset password sampai.
