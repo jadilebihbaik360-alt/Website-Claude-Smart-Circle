@@ -30,7 +30,7 @@ export async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs">
-        © {new Date().getFullYear()} {s.site_name}. Hak cipta terpelihara.
+        © {new Date().getFullYear()} {s.site_name}. Hak cipta terpelihara. · <Link className="hover:text-white" href="/privacy">Polisi Privasi</Link> · <Link className="hover:text-white" href="/terms">Terma</Link>
       </div>
     </footer>
   );

@@ -6,9 +6,10 @@ import { createClient } from "@/lib/supabase/server";
 import { requireProfile, STAFF_ROLES } from "@/lib/auth";
 import { getResource } from "@/lib/resources";
 import { parsePayload } from "@/lib/resource-schema";
-import { SETTING_DEFS } from "@/lib/settings";
+import { SETTING_DEFS, getSettings } from "@/lib/settings";
+import { sendMail, approvalEmail } from "@/lib/mail";
 
-export type SaveResult = { ok?: boolean; error?: string; errors?: Record<string, string> };
+export type SaveResult = { ok?: boolean; error?: string; notice?: string; errors?: Record<string, string> };
 
 async function ownCoachIds(supabase: Awaited<ReturnType<typeof createClient>>, uid: string) {
   const { data } = await supabase.from("coaches").select("id").eq("user_id", uid);
@@ -92,9 +93,18 @@ export async function updateUser(userId: string, role: string, status: string): 
   if (parsed.data.userId === me.id && (parsed.data.role !== "super_admin" || parsed.data.status !== "active"))
     return { error: "Anda tidak boleh menurunkan peranan / menggantung akaun sendiri." };
   const supabase = await createClient();
+  const { data: before } = await supabase.from("profiles").select("status, email, full_name").eq("id", parsed.data.userId).maybeSingle();
   const { error } = await supabase.from("profiles").update({ role: parsed.data.role, status: parsed.data.status }).eq("id", parsed.data.userId);
   if (error) return { error: "Gagal mengemas kini pengguna." };
   revalidatePath("/admin/users");
+  // Auto e-mel makluman apabila akaun BARU diluluskan (pending -> active)
+  if (before?.status === "pending" && parsed.data.status === "active" && before.email) {
+    const s = await getSettings();
+    const m = approvalEmail(s, before.full_name ?? "");
+    const r = await sendMail({ to: before.email, ...m });
+    if (!r.sent) return { ok: true, notice: `Diluluskan, tetapi e-mel makluman tidak dihantar (${r.reason}).` };
+    return { ok: true, notice: "Diluluskan & e-mel makluman dihantar." };
+  }
   return { ok: true };
 }
 

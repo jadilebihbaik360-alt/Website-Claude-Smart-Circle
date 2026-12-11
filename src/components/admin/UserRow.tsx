@@ -26,10 +26,10 @@ export function UserRow({ user, isSelf }: { user: { id: string; full_name: strin
       </td>
       <td className="px-4 py-3 text-right">
         {dirty ? (
-          <button className="btn-primary btn-sm" disabled={pending} onClick={() => start(async () => { const r = await updateUser(user.id, role, status); setMsg(r.error ?? "Disimpan"); })}>
+          <button className="btn-primary btn-sm" disabled={pending} onClick={() => start(async () => { const r = await updateUser(user.id, role, status); setMsg(r.error ?? r.notice ?? "Disimpan"); })}>
             {pending ? "…" : "Simpan"}
           </button>
-        ) : msg ? <span className={`text-xs ${msg === "Disimpan" ? "text-emerald-600" : "text-red-600"}`}>{msg}</span> : isSelf ? <span className="text-xs text-navy/40">Anda</span> : null}
+        ) : msg ? <span className={`text-xs ${msg.startsWith("Disimpan") || msg.includes("dihantar.") ? "text-emerald-600" : msg.startsWith("Diluluskan,") ? "text-amber-600" : "text-red-600"}`}>{msg}</span> : isSelf ? <span className="text-xs text-navy/40">Anda</span> : null}
       </td>
     </tr>
   );

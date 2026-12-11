@@ -9,7 +9,7 @@ export type FormState = { error?: string; ok?: string; fields?: Record<string, s
 
 const email = z.string().trim().toLowerCase().email("E-mel tidak sah");
 const password = z.string().min(8, "Kata laluan sekurang-kurangnya 8 aksara").max(72);
-const phone = z.string().trim().regex(/^[0-9+\-\s]{9,16}$/, "Nombor telefon tidak sah").or(z.literal(""));
+const phone = z.string().trim().min(1, "No. telefon diperlukan").regex(/^[0-9+\-\s]{9,16}$/, "Nombor telefon tidak sah");
 
 function safeNext(n: FormDataEntryValue | null) {
   const v = typeof n === "string" ? n : "";
@@ -91,6 +91,6 @@ export async function updateProfile(_: FormState, fd: FormData): Promise<FormSta
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { error: "Sila log masuk semula." };
   const { error } = await supabase.from("profiles")
-    .update({ full_name: parsed.data.full_name, phone: parsed.data.phone || null }).eq("id", user.id);
+    .update({ full_name: parsed.data.full_name, phone: parsed.data.phone }).eq("id", user.id);
   return error ? { error: "Gagal menyimpan profil." } : { ok: "Profil dikemas kini." };
 }

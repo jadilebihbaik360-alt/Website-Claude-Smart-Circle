@@ -45,7 +45,7 @@ export function RegisterForm() {
     <form action={action} className="space-y-4">
       <Msg state={state} />
       <Field name="full_name" label="Nama penuh" autoComplete="name" required state={state} />
-      <Field name="phone" label="No. telefon (WhatsApp)" type="tel" autoComplete="tel" placeholder="011-xxxx xxxx" state={state} />
+      <Field name="phone" label="No. telefon (WhatsApp)" type="tel" autoComplete="tel" placeholder="011-xxxx xxxx" required state={state} />
       <Field name="email" label="E-mel" type="email" autoComplete="email" required state={state} />
       <Field name="password" label="Kata laluan (min. 8 aksara)" type="password" autoComplete="new-password" required minLength={8} state={state} />
       <Field name="confirm" label="Sahkan kata laluan" type="password" autoComplete="new-password" required state={state} />
@@ -83,7 +83,7 @@ export function ProfileForm({ fullName, phone }: { fullName: string; phone: stri
     <form action={action} className="space-y-4">
       <Msg state={state} />
       <Field name="full_name" label="Nama penuh" defaultValue={fullName} required state={state} />
-      <Field name="phone" label="No. telefon" type="tel" defaultValue={phone} state={state} />
+      <Field name="phone" label="No. telefon" type="tel" defaultValue={phone} required state={state} />
       <button className="btn-navy" disabled={pending}>{pending ? "Menyimpan…" : "Simpan profil"}</button>
     </form>
   );

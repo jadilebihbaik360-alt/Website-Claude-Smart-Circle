@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 import { PageTitle } from "@/components/dashboard/ui";
 import type { Announcement } from "@/types/db";
+import { getSettings } from "@/lib/settings";
+import { MembershipInfo } from "@/components/site/MembershipInfo";
 
 export const metadata = { title: "Dashboard Ahli" };
 export const dynamic = "force-dynamic";
@@ -34,6 +36,7 @@ export default async function DashboardHome({ searchParams }: { searchParams: Pr
     : [{ data: [] }, { data: [] }];
   const titles = new Map([...(cls ?? []), ...(tuts ?? [])].map((x) => [x.id, x.title]));
   const resume = (progress ?? []).filter((p) => titles.has(p.item_id));
+  const settings = await getSettings();
 
   return (
     <>
@@ -41,6 +44,8 @@ export default async function DashboardHome({ searchParams }: { searchParams: Pr
       <PageTitle title={`Selamat datang, ${profile.full_name?.split(" ")[0] || "Ahli"} 👋`}>
         Teruskan pembelajaran anda — semua bahan Claude Smart Circle di satu tempat.
       </PageTitle>
+
+      <div className="mb-8 max-w-3xl"><MembershipInfo s={settings} /></div>
 
       {resume.length > 0 && (
         <section className="mb-8">
