@@ -48,7 +48,8 @@ export function parseVideoUrl(url: string): VideoEmbed {
   if (yt) return { kind: "youtube", id: yt[1] };
   const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vm) return { kind: "iframe", src: `https://player.vimeo.com/video/${vm[1]}` };
-  const gd = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  const gd = url.match(/(?:drive|docs)\.google\.com\/file\/(?:u\/\d+\/)?d\/([\w-]+)/)
+    ?? url.match(/(?:drive\.google\.com|drive\.usercontent\.google\.com)\/[^?]*\?(?:[^#]*&)?id=([\w-]+)/);
   if (gd) return { kind: "iframe", src: `https://drive.google.com/file/d/${gd[1]}/preview` };
   return { kind: "file", src: url };
 }
