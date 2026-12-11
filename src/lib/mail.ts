@@ -21,7 +21,7 @@ export async function sendMail(m: { to: string; subject: string; text: string })
 
 export function approvalEmail(s: Settings, name: string) {
   const site = process.env.NEXT_PUBLIC_SITE_URL || "";
-  const steps = (s.premium_steps || "").split("\n").map((l) => l.trim()).filter(Boolean).map((l, i) => `${i + 1}. ${l}`).join("\n");
+  const steps = (s.premium_steps || "").split("\n").map((l) => l.trim()).filter(Boolean).slice(1).map((l, i) => `${i + 1}. ${l}`).join("\n");
   return {
     subject: `Akaun anda telah diluluskan – ${s.site_name}`,
     text:
