@@ -24,7 +24,7 @@ export interface EbookRow extends Gated {
   preview_images: string[]; file_path: string | null;
 }
 export interface PromptRow extends Gated {
-  example: string | null; prompt_text: string | null;
+  example: string | null; example_image: string | null; prompt_text: string | null;
 }
 export interface TutorialRow extends Gated {
   thumbnail_url: string | null; sort_order: number; steps: string | null;

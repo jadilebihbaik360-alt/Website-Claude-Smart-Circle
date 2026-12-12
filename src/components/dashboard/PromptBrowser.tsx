@@ -4,7 +4,7 @@ import { Lock, Search, X } from "lucide-react";
 import { CopyButton } from "./CopyButton";
 import { PurchaseBox, type PendingInfo } from "./PurchaseBox";
 import type { PayInfo } from "@/lib/settings";
-import { cn } from "@/lib/utils";
+import { cn, publicUrl } from "@/lib/utils";
 import { priceLabel } from "@/lib/content";
 import type { Category, PromptRow } from "@/types/db";
 
@@ -55,6 +55,10 @@ export function PromptBrowser({ prompts, categories, pay, userId, pendingMap, ap
                 {p.category_id && <span className="badge">{catName.get(p.category_id)}</span>}
                 {p.access_level === "premium" && <span className="badge-orange">{priceLabel(p)}</span>}
               </div>
+              {p.example_image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={publicUrl(p.example_image)} alt={`Contoh hasil: ${p.title}`} className="mt-3 aspect-video w-full rounded-xl object-cover" loading="lazy" />
+              )}
               <h3 className="mt-3 text-base">{p.title}</h3>
               {p.description && <p className="mt-1.5 line-clamp-3 text-sm text-navy/60">{p.description}</p>}
               <div className="mt-auto flex items-center gap-2 pt-5">
@@ -77,6 +81,11 @@ export function PromptBrowser({ prompts, categories, pay, userId, pendingMap, ap
               <button onClick={() => setOpen(null)} className="rounded-lg p-2 hover:bg-mist" aria-label="Tutup"><X size={20} /></button>
             </div>
             {open.description && <p className="mt-3 text-sm text-navy/70">{open.description}</p>}
+            {open.example_image && (
+              <div className="mt-4"><p className="text-xs font-bold uppercase tracking-wider text-navy/50">Contoh hasil</p>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={publicUrl(open.example_image)} alt={`Contoh hasil: ${open.title}`} className="mt-1 w-full rounded-xl" /></div>
+            )}
             {open.example && (
               <div className="mt-4"><p className="text-xs font-bold uppercase tracking-wider text-navy/50">Contoh penggunaan</p>
                 <p className="mt-1 whitespace-pre-line rounded-xl bg-sky-50 p-4 text-sm">{open.example}</p></div>

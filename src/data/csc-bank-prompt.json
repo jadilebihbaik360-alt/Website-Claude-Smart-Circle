@@ -7,7 +7,8 @@
   "level": "Advanced",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": true,
-  "text": "Iklan sinematik 8 saat untuk [produk] di atas permukaan [marmar hitam / keluli berus / batu hitam basah]. Kamera bergerak perlahan ke depan (dolly-in), lensa makro 100mm, kedalaman medan cetek. Cahaya tepi warna emas champagne, cahaya isian biru midnight, kabus halus bercahaya. Titisan air / zarah debu berterbangan dalam alur cahaya. Berakhir dengan shot utama yang bersih dan ruang kosong di kanan untuk teks. Gred warna: bayang teal-navy, sorotan emas hangat. 4K, 24fps, butiran filem. Tiada teks, tiada logo, tiada orang."
+  "text": "Iklan sinematik 8 saat untuk [produk] di atas permukaan [marmar hitam / keluli berus / batu hitam basah]. Kamera bergerak perlahan ke depan (dolly-in), lensa makro 100mm, kedalaman medan cetek. Cahaya tepi warna emas champagne, cahaya isian biru midnight, kabus halus bercahaya. Titisan air / zarah debu berterbangan dalam alur cahaya. Berakhir dengan shot utama yang bersih dan ruang kosong di kanan untuk teks. Gred warna: bayang teal-navy, sorotan emas hangat. 4K, 24fps, butiran filem. Tiada teks, tiada logo, tiada orang.",
+  "example_image": "/prompt-examples/1.jpg"
  },
  {
   "n": 2,
@@ -17,7 +18,8 @@
   "level": "Advanced",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": false,
-  "text": "Video menegak 9:16 dirakam dengan telefon dipegang tangan, cahaya tingkap semula jadi. Seorang [umur] [jantina] di dalam [bilik yang selesa tapi sedikit berselerak] bercakap santai kepada kamera tentang [produk], kamera sedikit bergoyang, bingkai tidak sempurna secara semula jadi, kulit nampak asli, percakapan spontan dengan jeda kecil. Pada saat ke-3 tunjuk produk di tangan, pada saat ke-6 dekatkan kamera pada [ciri utama]. Nampak seperti TikTok sebenar, bukan iklan. Tiada penapis, tiada lampu studio, tiada teks. 10 saat."
+  "text": "Video menegak 9:16 dirakam dengan telefon dipegang tangan, cahaya tingkap semula jadi. Seorang [umur] [jantina] di dalam [bilik yang selesa tapi sedikit berselerak] bercakap santai kepada kamera tentang [produk], kamera sedikit bergoyang, bingkai tidak sempurna secara semula jadi, kulit nampak asli, percakapan spontan dengan jeda kecil. Pada saat ke-3 tunjuk produk di tangan, pada saat ke-6 dekatkan kamera pada [ciri utama]. Nampak seperti TikTok sebenar, bukan iklan. Tiada penapis, tiada lampu studio, tiada teks. 10 saat.",
+  "example_image": "/prompt-examples/2.jpg"
  },
  {
   "n": 3,
@@ -27,7 +29,8 @@
   "level": "Mahir",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": false,
-  "text": "Kau penulis skrip YouTube. Topik video: [..]. Penonton: [..]. Tulis 30 saat pertama dengan struktur: (1) hook 5 saat yang melanggar jangkaan, (2) janji hasil yang jelas, (3) bukti kredibiliti 1 ayat, (4) 'open loop' yang buat orang tunggu sampai habis. Beri 5 versi hook berbeza dan nilai setiap satu (1–10) untuk kejutan, kejelasan dan emosi. Pilih yang terbaik dan tulis skrip lengkap dengan arahan visual dalam kurungan."
+  "text": "Kau penulis skrip YouTube. Topik video: [..]. Penonton: [..]. Tulis 30 saat pertama dengan struktur: (1) hook 5 saat yang melanggar jangkaan, (2) janji hasil yang jelas, (3) bukti kredibiliti 1 ayat, (4) 'open loop' yang buat orang tunggu sampai habis. Beri 5 versi hook berbeza dan nilai setiap satu (1–10) untuk kejutan, kejelasan dan emosi. Pilih yang terbaik dan tulis skrip lengkap dengan arahan visual dalam kurungan.",
+  "example_image": "/prompt-examples/3.jpg"
  },
  {
   "n": 4,
@@ -37,7 +40,8 @@
   "level": "Mahir",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": false,
-  "text": "Pendedahan logo mewah, 6 saat. Latar hitam pekat, garisan cahaya emas halus melukis bentuk [logo/bentuk], zarah berkumpul dan membentuk lambang, satu kilauan lensa menyapu merentasi, pantulan logam yang halus. Kamera bergerak perlahan ke depan. Bingkai akhir kekal statik dengan cahaya lembut. Palet: biru midnight, emas champagne, putih ivory. Mewah, minimalis, tiada objek tambahan, tiada teks selain [nama jenama]."
+  "text": "Pendedahan logo mewah, 6 saat. Latar hitam pekat, garisan cahaya emas halus melukis bentuk [logo/bentuk], zarah berkumpul dan membentuk lambang, satu kilauan lensa menyapu merentasi, pantulan logam yang halus. Kamera bergerak perlahan ke depan. Bingkai akhir kekal statik dengan cahaya lembut. Palet: biru midnight, emas champagne, putih ivory. Mewah, minimalis, tiada objek tambahan, tiada teks selain [nama jenama].",
+  "example_image": "/prompt-examples/4.jpg"
  },
  {
   "n": 5,
@@ -57,7 +61,8 @@
   "level": "Advanced",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": false,
-  "text": "[Jenis shot: lebar / sederhana / dekat] seorang [huraian watak: umur, pakaian, ekspresi] sedang [tindakan] di [lokasi], pada [waktu hari]. Kamera: [bergerak perlahan mengikut watak / dipegang tangan / crane naik]. Lensa 35mm, kilauan anamorfik. Pencahayaan: [cahaya belakang waktu emas / lampu neon tepi / mendung lembut]. Mood: [tegang / penuh harapan / sayu]. Bunyi persekitaran halus: [..]. Gred warna sinematik, butiran filem, pergerakan realistik, watak konsisten, tiada perubahan bentuk, tiada jari berlebihan. 6 saat."
+  "text": "[Jenis shot: lebar / sederhana / dekat] seorang [huraian watak: umur, pakaian, ekspresi] sedang [tindakan] di [lokasi], pada [waktu hari]. Kamera: [bergerak perlahan mengikut watak / dipegang tangan / crane naik]. Lensa 35mm, kilauan anamorfik. Pencahayaan: [cahaya belakang waktu emas / lampu neon tepi / mendung lembut]. Mood: [tegang / penuh harapan / sayu]. Bunyi persekitaran halus: [..]. Gred warna sinematik, butiran filem, pergerakan realistik, watak konsisten, tiada perubahan bentuk, tiada jari berlebihan. 6 saat.",
+  "example_image": "/prompt-examples/6.jpg"
  },
  {
   "n": 7,
@@ -67,7 +72,8 @@
   "level": "Mahir",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": false,
-  "text": "Shot sederhana dua orang duduk berhadapan di meja kayu bulat dalam studio podcast moden, lampu hangat, panel akustik biru gelap, hiasan emas. Mikrofon profesional, mereka berbual dan menggunakan gerak tangan secara semula jadi, kamera bergerak perlahan ke depan dengan sisipan shot dekat tangan dan mikrofon. Kedalaman medan cetek, bokeh lembut pada lampu latar. Realistik, gaya dokumentari, 10 saat, tiada sari kata."
+  "text": "Shot sederhana dua orang duduk berhadapan di meja kayu bulat dalam studio podcast moden, lampu hangat, panel akustik biru gelap, hiasan emas. Mikrofon profesional, mereka berbual dan menggunakan gerak tangan secara semula jadi, kamera bergerak perlahan ke depan dengan sisipan shot dekat tangan dan mikrofon. Kedalaman medan cetek, bokeh lembut pada lampu latar. Realistik, gaya dokumentari, 10 saat, tiada sari kata.",
+  "example_image": "/prompt-examples/7.jpg"
  },
  {
   "n": 8,
@@ -87,7 +93,8 @@
   "level": "Mahir",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": false,
-  "text": "Aku nak rakam video [jenis kandungan] tentang [..] menggunakan telefon sahaja. Bina senarai shot (shot list) dalam jadual: No | Jenis shot | Gerakan kamera | Apa dirakam | Tempoh | B-roll. Sertakan 12 shot yang membuatkan video nampak mahal, tip cahaya semula jadi, kedudukan telefon, dan susunan suntingan dengan muzik mengikut rentak."
+  "text": "Aku nak rakam video [jenis kandungan] tentang [..] menggunakan telefon sahaja. Bina senarai shot (shot list) dalam jadual: No | Jenis shot | Gerakan kamera | Apa dirakam | Tempoh | B-roll. Sertakan 12 shot yang membuatkan video nampak mahal, tip cahaya semula jadi, kedudukan telefon, dan susunan suntingan dengan muzik mengikut rentak.",
+  "example_image": "/prompt-examples/9.jpg"
  },
  {
   "n": 10,
@@ -97,7 +104,8 @@
   "level": "Mahir",
   "tools": "Sora · Veo · Runway · Kling · Claude",
   "free": false,
-  "text": "Shot makro ekstrem sinematik [hidangan/minuman], wap naik dalam cahaya belakang, [sos / titisan embun / madu] menitis perlahan dalam gerak perlahan 120fps, bahan segar jatuh ke dalam bingkai, tekstur rangup, sorotan berkilat, cahaya ambar hangat dengan bayang pekat, kedalaman medan cetek. Kamera meluncur dalam lengkungan perlahan. Menyelerakan, gaya iklan makanan mewah. 6 saat, tiada tangan, tiada teks."
+  "text": "Shot makro ekstrem sinematik [hidangan/minuman], wap naik dalam cahaya belakang, [sos / titisan embun / madu] menitis perlahan dalam gerak perlahan 120fps, bahan segar jatuh ke dalam bingkai, tekstur rangup, sorotan berkilat, cahaya ambar hangat dengan bayang pekat, kedalaman medan cetek. Kamera meluncur dalam lengkungan perlahan. Menyelerakan, gaya iklan makanan mewah. 6 saat, tiada tangan, tiada teks.",
+  "example_image": "/prompt-examples/10.jpg"
  },
  {
   "n": 11,
@@ -187,7 +195,8 @@
   "level": "Mahir",
   "tools": "Midjourney · Flux · DALL·E · Canva AI",
   "free": false,
-  "text": "Fotografi produk mewah [produk] di atas [marmar hitam / emas berus / sutera ivory], cahaya softbox tunggal dramatik dari kiri, pantulan lembut, cahaya tepi halus, latar gradien biru midnight pekat, aksen emas champagne, fokus tajam, kedalaman medan cetek, diambil dengan lensa makro 100mm, tekstur sangat terperinci, ruang kosong di atas untuk teks, 4:5, fotorealistik. Elak: teks, logo, tera air, tangan"
+  "text": "Fotografi produk mewah [produk] di atas [marmar hitam / emas berus / sutera ivory], cahaya softbox tunggal dramatik dari kiri, pantulan lembut, cahaya tepi halus, latar gradien biru midnight pekat, aksen emas champagne, fokus tajam, kedalaman medan cetek, diambil dengan lensa makro 100mm, tekstur sangat terperinci, ruang kosong di atas untuk teks, 4:5, fotorealistik. Elak: teks, logo, tera air, tangan",
+  "example_image": "/prompt-examples/19.jpg"
  },
  {
   "n": 20,
@@ -197,7 +206,8 @@
   "level": "Mahir",
   "tools": "Midjourney · Flux · DALL·E · Canva AI",
   "free": false,
-  "text": "Gambar kepala profesional korporat seorang [umur] [jantina/etnik] [profesion], senyuman yakin dan mesra, memakai [blazer navy / baju kurung / sut], cahaya tingkap lembut dengan isian halus, latar pejabat kelabu gelap kabur, lensa 85mm f/1.8, tekstur kulit semula jadi, liang roma realistik, mata tajam, kilauan halus pada mata, kualiti editorial, 4:5. Elak: kulit plastik, terlalu licin, jari berlebihan"
+  "text": "Gambar kepala profesional korporat seorang [umur] [jantina/etnik] [profesion], senyuman yakin dan mesra, memakai [blazer navy / baju kurung / sut], cahaya tingkap lembut dengan isian halus, latar pejabat kelabu gelap kabur, lensa 85mm f/1.8, tekstur kulit semula jadi, liang roma realistik, mata tajam, kilauan halus pada mata, kualiti editorial, 4:5. Elak: kulit plastik, terlalu licin, jari berlebihan",
+  "example_image": "/prompt-examples/20.jpg"
  },
  {
   "n": 21,
@@ -207,7 +217,8 @@
   "level": "Mahir",
   "tools": "Midjourney · Flux · DALL·E · Canva AI",
   "free": false,
-  "text": "Poster konsep AI futuristik, rangkaian saraf abstrak bercahaya membentuk siluet manusia, gelang emas sepusat dan garisan orbit pada latar biru midnight pekat, zarah halus, cahaya volumetrik lembut, gaya editorial mewah minimalis, ruang kosong luas di bawah untuk tajuk, sangat bersih, kontras tinggi, 3:4, 8K. Elak: teks, kekusutan, gaya kartun"
+  "text": "Poster konsep AI futuristik, rangkaian saraf abstrak bercahaya membentuk siluet manusia, gelang emas sepusat dan garisan orbit pada latar biru midnight pekat, zarah halus, cahaya volumetrik lembut, gaya editorial mewah minimalis, ruang kosong luas di bawah untuk tajuk, sangat bersih, kontras tinggi, 3:4, 8K. Elak: teks, kekusutan, gaya kartun",
+  "example_image": "/prompt-examples/21.jpg"
  },
  {
   "n": 22,
@@ -217,7 +228,8 @@
   "level": "Mahir",
   "tools": "Midjourney · Flux · DALL·E · Canva AI",
   "free": false,
-  "text": "Fotografi makanan dari atas dan sudut 45 darjah [hidangan] di atas meja [batu slate gelap / kayu rustik], wap naik, sorotan sos berkilat, daun herba bertaburan, cahaya tingkap semula jadi dari sisi, tekstur rangup, tona hangat, kedalaman medan cetek, prop: [napkin linen, sudu garpu loyang], gaya majalah editorial, 4:5, fotorealistik. Elak: rupa plastik, warna terlalu pekat"
+  "text": "Fotografi makanan dari atas dan sudut 45 darjah [hidangan] di atas meja [batu slate gelap / kayu rustik], wap naik, sorotan sos berkilat, daun herba bertaburan, cahaya tingkap semula jadi dari sisi, tekstur rangup, tona hangat, kedalaman medan cetek, prop: [napkin linen, sudu garpu loyang], gaya majalah editorial, 4:5, fotorealistik. Elak: rupa plastik, warna terlalu pekat",
+  "example_image": "/prompt-examples/22.jpg"
  },
  {
   "n": 23,
@@ -227,7 +239,8 @@
   "level": "Beginner",
   "tools": "Midjourney · Flux · DALL·E · Canva AI",
   "free": true,
-  "text": "Mockup fotorealistik [kotak / botol / pouch] untuk jenama [nama], kemasan matte [navy] dengan logo foil emas timbul, pencahayaan studio lembut, bayang halus di atas permukaan ivory, sedikit pantulan, sudut 3/4, sangat bersih, persembahan jenama mewah, 16:9. Elak: teks cacat, logo bengkok"
+  "text": "Mockup fotorealistik [kotak / botol / pouch] untuk jenama [nama], kemasan matte [navy] dengan logo foil emas timbul, pencahayaan studio lembut, bayang halus di atas permukaan ivory, sedikit pantulan, sudut 3/4, sangat bersih, persembahan jenama mewah, 16:9. Elak: teks cacat, logo bengkok",
+  "example_image": "/prompt-examples/23.jpg"
  },
  {
   "n": 24,

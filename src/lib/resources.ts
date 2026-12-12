@@ -92,6 +92,7 @@ export const RESOURCES: Resource[] = [
       { name: "category_id", label: "Kategori", type: "category", categoryType: "prompt" },
       { name: "description", label: "Penerangan", type: "textarea" },
       { name: "example", label: "Contoh penggunaan", type: "textarea" },
+      { name: "example_image", label: "Gambar contoh hasil (pilihan)", type: "image", help: "Gambar hasil daripada prompt ini; dipaparkan kepada semua ahli sebagai teaser." },
       { name: "prompt_text", label: "Arahan prompt lengkap", type: "textarea", required: true },
       ...access, status,
     ],

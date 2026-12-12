@@ -188,7 +188,12 @@ export async function importBankPrompts(): Promise<SaveResult & { added?: number
   ]);
   const catId = new Map((cats ?? []).map((c) => [c.name, c.id as string]));
   const have = new Set((existing ?? []).map((e) => String(e.title).toLowerCase()));
-  const rows = (bankPrompts as { category: string; title: string; level: string; tools: string; free: boolean; text: string }[])
+  type BP = { category: string; title: string; level: string; tools: string; free: boolean; text: string; example_image?: string };
+  const all = bankPrompts as BP[];
+  // Kemas kini gambar contoh untuk prompt sedia ada yang belum ada gambar
+  for (const b of all.filter((x) => x.example_image && have.has(x.title.toLowerCase())))
+    await supabase.from("prompts").update({ example_image: b.example_image }).ilike("title", b.title).is("example_image", null);
+  const rows = all
     .filter((b) => !have.has(b.title.toLowerCase()))
     .map((b) => ({
       title: b.title,
@@ -197,9 +202,10 @@ export async function importBankPrompts(): Promise<SaveResult & { added?: number
       category_id: catId.get(b.category) ?? null,
       access_level: b.free ? "free" : "premium",
       price_mode: "fixed", price: null,
+      example_image: b.example_image ?? null,
       status: "published", owner_id: me.id,
     }));
-  if (rows.length === 0) return { ok: true, added: 0, skipped: bankPrompts.length };
+  if (rows.length === 0) { revalidatePath("/admin/prompts"); return { ok: true, added: 0, skipped: bankPrompts.length }; }
   const { error } = await supabase.from("prompts").insert(rows);
   if (error) return { error: `Gagal import (${error.code}: ${error.message})` };
   revalidatePath("/admin/prompts");
