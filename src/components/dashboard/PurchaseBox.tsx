@@ -56,6 +56,32 @@ export function PurchaseBox({ type, id, priceMode, price, pending, pay, userId, 
   );
 }
 
+const MAX_PDF_BYTES = 10 * 1024 * 1024;
+const EXT_TYPE: Record<string, string> = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic" };
+
+/** Tentukan jenis fail (sesetengah telefon beri type kosong), kecilkan gambar besar, tolak fail lain. */
+async function prepareProof(file: File): Promise<File> {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  const type = file.type || EXT_TYPE[ext] || "";
+  if (type === "application/pdf") {
+    if (file.size > MAX_PDF_BYTES) throw new Error("PDF terlalu besar (maks 10MB). Hantar tangkapan skrin sebaliknya.");
+    return new File([file], file.name, { type });
+  }
+  if (!type.startsWith("image/")) throw new Error("Hanya gambar (JPG/PNG) atau PDF dibenarkan.");
+  if (type === "image/heic") return new File([file], file.name, { type });
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/jpeg", 0.85));
+    if (blob) return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+  } catch { /* guna fail asal jika pelayar tidak sokong */ }
+  if (file.size > MAX_PDF_BYTES) throw new Error("Gambar terlalu besar (maks 10MB).");
+  return new File([file], file.name, { type });
+}
+
 const ITEM_PATH: Record<string, string> = { ebook: "/dashboard/ebooks", class: "/dashboard/classes", tutorial: "/dashboard/tutorials", prompt: "/dashboard/prompts" };
 
 function PaymentCard({ purchaseId, amount, hasProof, pay, userId, title }: {
@@ -66,17 +92,23 @@ function PaymentCard({ purchaseId, amount, hasProof, pay, userId, title }: {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
-  async function upload(file?: File) {
-    if (!file) return;
-    if (file.size > 8 * 1024 * 1024) { setErr("Fail terlalu besar (maks 8MB)."); return; }
-    if (!/^(image\/|application\/pdf)/.test(file.type)) { setErr("Hanya gambar atau PDF."); return; }
+  async function upload(picked?: File) {
+    if (!picked) return;
     setBusy(true); setErr("");
-    const path = `${userId}/${purchaseId}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, "_").slice(-60)}`;
-    const up = await supabase.storage.from("payment-proofs").upload(path, file, { contentType: file.type });
-    if (up.error) { setErr("Muat naik gagal. Cuba lagi."); setBusy(false); return; }
-    const r = await submitProof(purchaseId, path);
-    setBusy(false);
-    if (r.error) setErr(r.error); else setSent(true);
+    try {
+      const file = await prepareProof(picked);
+      const safeName = file.name.replace(/[^\w.\-]+/g, "_").slice(-60);
+      const path = `${userId}/${purchaseId}/${Date.now()}-${safeName}`;
+      const up = await supabase.storage.from("payment-proofs").upload(path, file, { contentType: file.type });
+      if (up.error) throw new Error(`Muat naik gagal (${up.error.message})`);
+      const r = await submitProof(purchaseId, path);
+      if (r.error) throw new Error(r.error);
+      setSent(true);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Muat naik gagal. Cuba lagi atau hantar bukti melalui WhatsApp.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -109,7 +141,7 @@ function PaymentCard({ purchaseId, amount, hasProof, pay, userId, title }: {
           <p className="mb-3 text-xs text-navy/55">Screenshot / resit (gambar atau PDF).</p>
           <label className={`btn-primary btn-sm cursor-pointer ${busy ? "pointer-events-none opacity-60" : ""}`}>
             <Upload size={14} /> {busy ? "Memuat naik…" : "Pilih fail bukti"}
-            <input type="file" hidden accept="image/*,application/pdf" onChange={(e) => upload(e.target.files?.[0])} />
+            <input type="file" className="sr-only" accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.heic,.webp" onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }} />
           </label>
           {err && <p className="mt-2 text-xs text-red-600" role="alert">{err}</p>}
         </div>

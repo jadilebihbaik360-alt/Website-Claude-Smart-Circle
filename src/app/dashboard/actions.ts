@@ -56,7 +56,8 @@ export async function submitProof(purchaseId: string, path: string): Promise<{ o
   if (!path.startsWith(`${user.id}/${purchaseId}/`)) return { error: "Fail tidak sah." };
   const { data, error } = await supabase.from("purchases").update({ proof_path: path })
     .eq("id", purchaseId).eq("user_id", user.id).eq("status", "pending").select("id");
-  if (error || !data?.length) return { error: "Gagal menyimpan bukti pembayaran." };
+  if (error) return { error: `Gagal menyimpan bukti pembayaran (${error.code}: ${error.message})` };
+  if (!data?.length) return { error: "Gagal menyimpan bukti: rekod pembelian tidak ditemui atau sudah bukan berstatus menunggu. Muat semula halaman dan cuba lagi." };
   revalidatePath("/dashboard", "layout");
   return { ok: true };
 }
