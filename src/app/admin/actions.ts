@@ -7,6 +7,7 @@ import { requireProfile, STAFF_ROLES } from "@/lib/auth";
 import { getResource } from "@/lib/resources";
 import { parsePayload } from "@/lib/resource-schema";
 import { SETTING_DEFS, getSettings } from "@/lib/settings";
+import bankPrompts from "@/data/csc-bank-prompt.json";
 import { sendMail, approvalEmail, premiumEmail, accessEmail } from "@/lib/mail";
 
 export type SaveResult = { ok?: boolean; error?: string; notice?: string; errors?: Record<string, string> };
@@ -175,4 +176,32 @@ export async function saveSettings(values: Record<string, string>): Promise<Save
   if (error) { console.error("saveSettings", error.code, error.message); return { error: `Gagal menyimpan tetapan (${error.code}: ${error.message})` }; }
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+/** Import 50 Power Prompts (Bank Prompt CSC) ke modul Bank Prompt. Selamat diulang: melangkau tajuk yang sudah wujud. */
+export async function importBankPrompts(): Promise<SaveResult & { added?: number; skipped?: number }> {
+  const me = await superOnly();
+  const supabase = await createClient();
+  const [{ data: cats }, { data: existing }] = await Promise.all([
+    supabase.from("categories").select("id,name").eq("type", "prompt"),
+    supabase.from("prompts").select("title"),
+  ]);
+  const catId = new Map((cats ?? []).map((c) => [c.name, c.id as string]));
+  const have = new Set((existing ?? []).map((e) => String(e.title).toLowerCase()));
+  const rows = (bankPrompts as { category: string; title: string; level: string; tools: string; free: boolean; text: string }[])
+    .filter((b) => !have.has(b.title.toLowerCase()))
+    .map((b) => ({
+      title: b.title,
+      description: `Tahap: ${b.level} · Guna di: ${b.tools}`,
+      prompt_text: b.text,
+      category_id: catId.get(b.category) ?? null,
+      access_level: b.free ? "free" : "premium",
+      price_mode: "fixed", price: null,
+      status: "published", owner_id: me.id,
+    }));
+  if (rows.length === 0) return { ok: true, added: 0, skipped: bankPrompts.length };
+  const { error } = await supabase.from("prompts").insert(rows);
+  if (error) return { error: `Gagal import (${error.code}: ${error.message})` };
+  revalidatePath("/admin/prompts");
+  return { ok: true, added: rows.length, skipped: bankPrompts.length - rows.length };
 }

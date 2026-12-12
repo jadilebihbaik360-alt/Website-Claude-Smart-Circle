@@ -7,6 +7,7 @@ import { getResource } from "@/lib/resources";
 import { formatDate, formatRM } from "@/lib/utils";
 import { PageTitle } from "@/components/dashboard/ui";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { ImportPromptsButton } from "@/components/admin/ImportPromptsButton";
 
 export const dynamic = "force-dynamic";
 const BADGE: Record<string, string> = { published: "badge-green", draft: "badge", free: "badge-green", premium: "badge-orange", coaching: "badge-orange", product: "badge" };
@@ -43,6 +44,7 @@ export default async function ResourceList({ params }: { params: Promise<{ resou
         <div className="min-w-0"><PageTitle title={res.label}>{res.description}</PageTitle></div>
         {canCreate && <Link href={`/admin/${res.key}/new`} className="btn-primary"><Plus size={16} /> Tambah {res.singular}</Link>}
       </div>
+      {res.key === "prompts" && p.role === "super_admin" && <ImportPromptsButton />}
       <div className="card overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="border-b border-navy/10 bg-mist/60 text-xs uppercase tracking-wide text-navy/50">

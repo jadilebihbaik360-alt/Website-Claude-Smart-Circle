@@ -1,0 +1,502 @@
+[
+ {
+  "n": 1,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Iklan Produk Nampak Mahal",
+  "level": "Advanced",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": true,
+  "text": "Iklan sinematik 8 saat untuk [produk] di atas permukaan [marmar hitam / keluli berus / batu hitam basah]. Kamera bergerak perlahan ke depan (dolly-in), lensa makro 100mm, kedalaman medan cetek. Cahaya tepi warna emas champagne, cahaya isian biru midnight, kabus halus bercahaya. Titisan air / zarah debu berterbangan dalam alur cahaya. Berakhir dengan shot utama yang bersih dan ruang kosong di kanan untuk teks. Gred warna: bayang teal-navy, sorotan emas hangat. 4K, 24fps, butiran filem. Tiada teks, tiada logo, tiada orang."
+ },
+ {
+  "n": 2,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Video Gaya Orang Biasa (Nampak Real)",
+  "level": "Advanced",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Video menegak 9:16 dirakam dengan telefon dipegang tangan, cahaya tingkap semula jadi. Seorang [umur] [jantina] di dalam [bilik yang selesa tapi sedikit berselerak] bercakap santai kepada kamera tentang [produk], kamera sedikit bergoyang, bingkai tidak sempurna secara semula jadi, kulit nampak asli, percakapan spontan dengan jeda kecil. Pada saat ke-3 tunjuk produk di tangan, pada saat ke-6 dekatkan kamera pada [ciri utama]. Nampak seperti TikTok sebenar, bukan iklan. Tiada penapis, tiada lampu studio, tiada teks. 10 saat."
+ },
+ {
+  "n": 3,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Hook YouTube Yang Orang Tak Skip",
+  "level": "Mahir",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Kau penulis skrip YouTube. Topik video: [..]. Penonton: [..]. Tulis 30 saat pertama dengan struktur: (1) hook 5 saat yang melanggar jangkaan, (2) janji hasil yang jelas, (3) bukti kredibiliti 1 ayat, (4) 'open loop' yang buat orang tunggu sampai habis. Beri 5 versi hook berbeza dan nilai setiap satu (1–10) untuk kejutan, kejelasan dan emosi. Pilih yang terbaik dan tulis skrip lengkap dengan arahan visual dalam kurungan."
+ },
+ {
+  "n": 4,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Logo Muncul Gaya Mewah",
+  "level": "Mahir",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Pendedahan logo mewah, 6 saat. Latar hitam pekat, garisan cahaya emas halus melukis bentuk [logo/bentuk], zarah berkumpul dan membentuk lambang, satu kilauan lensa menyapu merentasi, pantulan logam yang halus. Kamera bergerak perlahan ke depan. Bingkai akhir kekal statik dengan cahaya lembut. Palet: biru midnight, emas champagne, putih ivory. Mewah, minimalis, tiada objek tambahan, tiada teks selain [nama jenama]."
+ },
+ {
+  "n": 5,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Video Explainer 60 Saat",
+  "level": "Mahir",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Tulis skrip video explainer 60 saat tentang [topik] untuk [audiens]. Format jadual 4 lajur: Saat | Visual (apa nampak) | Narasi (ayat sebenar, maks 14 patah perkataan satu ayat) | Teks atas skrin. Struktur: masalah (0–10s), kenapa ia berlaku (10–25s), penyelesaian 3 langkah (25–50s), CTA (50–60s). Guna analogi harian. Tulis macam orang bercakap. Cadangkan juga gaya visual (motion graphic / stok / animasi 2D)."
+ },
+ {
+  "n": 6,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Babak Filem Ada Watak",
+  "level": "Advanced",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "[Jenis shot: lebar / sederhana / dekat] seorang [huraian watak: umur, pakaian, ekspresi] sedang [tindakan] di [lokasi], pada [waktu hari]. Kamera: [bergerak perlahan mengikut watak / dipegang tangan / crane naik]. Lensa 35mm, kilauan anamorfik. Pencahayaan: [cahaya belakang waktu emas / lampu neon tepi / mendung lembut]. Mood: [tegang / penuh harapan / sayu]. Bunyi persekitaran halus: [..]. Gred warna sinematik, butiran filem, pergerakan realistik, watak konsisten, tiada perubahan bentuk, tiada jari berlebihan. 6 saat."
+ },
+ {
+  "n": 7,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Podcast Nampak Pro",
+  "level": "Mahir",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Shot sederhana dua orang duduk berhadapan di meja kayu bulat dalam studio podcast moden, lampu hangat, panel akustik biru gelap, hiasan emas. Mikrofon profesional, mereka berbual dan menggunakan gerak tangan secara semula jadi, kamera bergerak perlahan ke depan dengan sisipan shot dekat tangan dan mikrofon. Kedalaman medan cetek, bokeh lembut pada lampu latar. Realistik, gaya dokumentari, 10 saat, tiada sari kata."
+ },
+ {
+  "n": 8,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Timelapse Sebelum & Selepas",
+  "level": "Mahir",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Timelapse transformasi yang lancar daripada [bilik kosong / bahan mentah / lakaran kasar] menjadi [bilik mewah siap / hidangan siap / karya akhir]. Kamera pada tripod yang tidak bergerak, sudut sama sepanjang masa, cahaya berubah dari subuh ke senja, objek muncul dengan rentak gaya stop-motion. Memuaskan, bersih, butiran tinggi. 2 saat terakhir kekal pada hasil akhir. 12 saat, 16:9."
+ },
+ {
+  "n": 9,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Senarai Shot Untuk Rakam Guna Phone",
+  "level": "Mahir",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Aku nak rakam video [jenis kandungan] tentang [..] menggunakan telefon sahaja. Bina senarai shot (shot list) dalam jadual: No | Jenis shot | Gerakan kamera | Apa dirakam | Tempoh | B-roll. Sertakan 12 shot yang membuatkan video nampak mahal, tip cahaya semula jadi, kedudukan telefon, dan susunan suntingan dengan muzik mengikut rentak."
+ },
+ {
+  "n": 10,
+  "category": "Video Editing",
+  "chapter": "Video Yang Menarik",
+  "title": "Iklan Makanan Yang Buat Orang Lapar",
+  "level": "Mahir",
+  "tools": "Sora · Veo · Runway · Kling · Claude",
+  "free": false,
+  "text": "Shot makro ekstrem sinematik [hidangan/minuman], wap naik dalam cahaya belakang, [sos / titisan embun / madu] menitis perlahan dalam gerak perlahan 120fps, bahan segar jatuh ke dalam bingkai, tekstur rangup, sorotan berkilat, cahaya ambar hangat dengan bayang pekat, kedalaman medan cetek. Kamera meluncur dalam lengkungan perlahan. Menyelerakan, gaya iklan makanan mewah. 6 saat, tiada tangan, tiada teks."
+ },
+ {
+  "n": 11,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "Landing Page Siap Dalam 1 Fail",
+  "level": "Advanced",
+  "tools": "Claude · Lovable · Cursor",
+  "free": false,
+  "text": "Kau pereka web dan pembangun frontend peringkat senior. Bina laman web satu halaman untuk [bisnes] dalam SATU fail HTML (CSS & JS dalam fail yang sama). Reka bentuk: mewah, moden, minimalis. Warna: midnight navy #0B1530, champagne gold #C9A96B, ivory #F8F4EA. Fon: Playfair Display untuk tajuk, Inter untuk teks. Seksyen: Hero (headline + CTA), Masalah, Penyelesaian, 3 Ciri, Cara Ia Berfungsi, Testimoni, Harga, FAQ, CTA akhir, Footer. Responsif untuk telefon dulu, animasi lembut bila scroll, butang WhatsApp terapung ke [nombor]. Tulis salinan dalam Bahasa Melayu santai. Kod bersih, siap guna."
+ },
+ {
+  "n": 12,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "Hero Section Yang Buat Orang Klik",
+  "level": "Mahir",
+  "tools": "Claude · Lovable · Cursor",
+  "free": false,
+  "text": "Reka hero section untuk [produk/perkhidmatan]. Beri 5 pilihan headline (maks 9 patah perkataan), sub- headline yang menjelaskan siapa/apa/hasil, teks butang utama dan sekunder, dan satu baris bukti sosial. Terangkan layout, gambar/visual yang sesuai, dan kenapa susunan ini boleh menaikkan kadar klik. Kemudian tulis kod HTML + CSS untuk versi terbaik."
+ },
+ {
+  "n": 13,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "Check & Baiki Website Sedia Ada",
+  "level": "Mahir",
+  "tools": "Claude · Lovable · Cursor",
+  "free": false,
+  "text": "Ini kod/teks laman web aku: [tampal]. Audit sebagai konsultan UX dan penukaran (conversion). Beri: (1) 10 masalah paling merugikan susun ikut impak, (2) kejelasan mesej dalam 5 saat pertama, (3) masalah kelajuan, mobile dan kebolehaksesan, (4) 5 pembaikan pantas yang boleh siap 1 jam, (5) tulis semula headline, CTA dan satu seksyen penting, (6) ramalan impak setiap pembaikan."
+ },
+ {
+  "n": 14,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "Kedai Online Mini (Order Ikut WhatsApp)",
+  "level": "Mahir",
+  "tools": "Claude · Lovable · Cursor",
+  "free": false,
+  "text": "Bina kedai online mini satu fail HTML untuk jual [produk]. Ciri: grid produk (8 contoh), tapis kategori, troli yang simpan dalam localStorage, jumlah automatik, dan butang 'Pesan melalui WhatsApp' yang menjana mesej siap berisi senarai barang dan jumlah ke nombor [..]. Reka bentuk moden, pantas, mesra telefon. Terangkan cara tukar produk dan muat naik secara percuma."
+ },
+ {
+  "n": 15,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "Susun Struktur Website Kau",
+  "level": "Mahir",
+  "tools": "Claude · Lovable · Cursor",
+  "free": false,
+  "text": "Aku nak bina laman web untuk [bisnes] dengan matlamat [..]. Tanya aku 5 soalan dulu. Kemudian bina: (1) sitemap dengan halaman dan tujuan, (2) pengembaraan pelawat dari Google/iklan hingga membeli, (3) wireframe teks untuk setiap halaman penting (apa di atas lipatan), (4) senarai kandungan yang aku perlu sediakan, (5) pelan 4 minggu siap."
+ },
+ {
+  "n": 16,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "Borang Tempahan Masuk Terus Ke Sheets",
+  "level": "Beginner",
+  "tools": "Claude · Lovable · Cursor",
+  "free": true,
+  "text": "Bina borang tempahan dalam HTML untuk [bisnes] dengan medan [..], pengesahan di sisi pelanggan, mesej kejayaan, dan hantar data ke Google Sheets menggunakan Google Apps Script. Beri kod HTML + kod Apps Script lengkap serta panduan langkah demi langkah dengan nama butang tepat untuk deploy, dan cara uji supaya selamat."
+ },
+ {
+  "n": 17,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "Supaya Orang Jumpa Kedai Kau Kat Google",
+  "level": "Mahir",
+  "tools": "Claude · Lovable · Cursor",
+  "free": false,
+  "text": "Bisnes: [..] di [bandar]. Bina pelan SEO tempatan: (1) 30 kata kunci dengan niat carian (maklumat/beli/lokasi), (2) struktur halaman perkhidmatan setiap bandar, (3) tajuk dan meta description untuk 5 halaman utama, (4) skema FAQ, (5) strategi Google Business Profile, (6) 10 idea artikel blog yang boleh menang. Susun ikut mudah menang dulu."
+ },
+ {
+  "n": 18,
+  "category": "Website Development",
+  "chapter": "Website Yang Menjual",
+  "title": "App Web Mini Yang Berguna",
+  "level": "Beginner",
+  "tools": "Claude · Lovable · Cursor",
+  "free": false,
+  "text": "Bina aplikasi web satu fail HTML untuk [kegunaan: pengira / penjejak / penjana]. Pengguna: [..]. Ciri: [..]. Data disimpan dalam localStorage. Reka bentuk bersih, responsif, dan sentuhan mikro-animasi. Sertakan bahagian 'Cara guna' pendek, eksport data ke CSV, dan mod gelap. Terangkan kod dalam bahasa mudah di hujung."
+ },
+ {
+  "n": 19,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Gambar Produk Gaya Studio Mewah",
+  "level": "Mahir",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": false,
+  "text": "Fotografi produk mewah [produk] di atas [marmar hitam / emas berus / sutera ivory], cahaya softbox tunggal dramatik dari kiri, pantulan lembut, cahaya tepi halus, latar gradien biru midnight pekat, aksen emas champagne, fokus tajam, kedalaman medan cetek, diambil dengan lensa makro 100mm, tekstur sangat terperinci, ruang kosong di atas untuk teks, 4:5, fotorealistik. Elak: teks, logo, tera air, tangan"
+ },
+ {
+  "n": 20,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Gambar Profil Nampak Profesional",
+  "level": "Mahir",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": false,
+  "text": "Gambar kepala profesional korporat seorang [umur] [jantina/etnik] [profesion], senyuman yakin dan mesra, memakai [blazer navy / baju kurung / sut], cahaya tingkap lembut dengan isian halus, latar pejabat kelabu gelap kabur, lensa 85mm f/1.8, tekstur kulit semula jadi, liang roma realistik, mata tajam, kilauan halus pada mata, kualiti editorial, 4:5. Elak: kulit plastik, terlalu licin, jari berlebihan"
+ },
+ {
+  "n": 21,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Poster AI Futuristik",
+  "level": "Mahir",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": false,
+  "text": "Poster konsep AI futuristik, rangkaian saraf abstrak bercahaya membentuk siluet manusia, gelang emas sepusat dan garisan orbit pada latar biru midnight pekat, zarah halus, cahaya volumetrik lembut, gaya editorial mewah minimalis, ruang kosong luas di bawah untuk tajuk, sangat bersih, kontras tinggi, 3:4, 8K. Elak: teks, kekusutan, gaya kartun"
+ },
+ {
+  "n": 22,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Gambar Makanan Nampak Sedap",
+  "level": "Mahir",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": false,
+  "text": "Fotografi makanan dari atas dan sudut 45 darjah [hidangan] di atas meja [batu slate gelap / kayu rustik], wap naik, sorotan sos berkilat, daun herba bertaburan, cahaya tingkap semula jadi dari sisi, tekstur rangup, tona hangat, kedalaman medan cetek, prop: [napkin linen, sudu garpu loyang], gaya majalah editorial, 4:5, fotorealistik. Elak: rupa plastik, warna terlalu pekat"
+ },
+ {
+  "n": 23,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Mockup Kotak & Botol Premium",
+  "level": "Beginner",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": true,
+  "text": "Mockup fotorealistik [kotak / botol / pouch] untuk jenama [nama], kemasan matte [navy] dengan logo foil emas timbul, pencahayaan studio lembut, bayang halus di atas permukaan ivory, sedikit pantulan, sudut 3/4, sangat bersih, persembahan jenama mewah, 16:9. Elak: teks cacat, logo bengkok"
+ },
+ {
+  "n": 24,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Maskot Jenama Yang Konsisten",
+  "level": "Mahir",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": false,
+  "text": "Lembaran reka bentuk watak [huraian maskot: personaliti, umur, pakaian], pandangan depan, sisi, belakang dan 3/4 serta 4 ekspresi wajah (gembira, berfikir, terkejut, bertekad), perkadaran konsisten, garis bersih dengan bayang cel lembut, palet [..], latar neutral, butiran tinggi, sesuai sebagai maskot jenama. Elak: ciri tidak konsisten"
+ },
+ {
+  "n": 25,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Gambar IG Yang Orang Berhenti Tengok",
+  "level": "Beginner",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": false,
+  "text": "Grafik media sosial berani yang menghentikan scroll tentang [topik], satu subjek utama yang kuat, warna kontras tinggi [navy dan emas], pencahayaan dramatik, komposisi bersih dengan ruang kosong luas untuk [tajuk], reka bentuk editorial moden, butiran tajam, 4:5 untuk Instagram. Elak: teks kecil, kekusutan, tera air"
+ },
+ {
+  "n": 26,
+  "category": "Graphic Design",
+  "chapter": "Gambar Yang Cantik",
+  "title": "Tukar Idea Kau Jadi Prompt Gambar",
+  "level": "Mahir",
+  "tools": "Midjourney · Flux · DALL·E · Canva AI",
+  "free": false,
+  "text": "Kau pengarah seni. Idea aku: [terangkan ringkas]. Tukarkan kepada 4 prompt gambar dalam Bahasa Melayu untuk [Midjourney/DALL·E/Flux], masing-masing konsep berbeza (realistik, sinematik, minimalis, surreal). Setiap prompt mesti ada: subjek+tindakan, lensa/sudut, pencahayaan, bahan/tekstur, mood, palet warna, komposisi (ruang teks), nisbah, dan negative prompt. Pilih satu dan terangkan kenapa paling sesuai dengan jenama aku."
+ },
+ {
+  "n": 27,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "Bedah Data Jualan Kau",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Data: [tampal CSV/jadual]. Soalan bisnes: [..]. Kerja sebagai penganalisis kanan. Langkah: (1) Semak kualiti data (kosong, pelik, pendua), (2) Statistik ringkas, (3) Trend dan kemusiman, (4) Segmen terbaik/terlemah dan KENAPA mungkin, (5) 3 hipotesis boleh diuji, (6) 3 tindakan dengan anggaran impak. Hanya guna angka dalam data. Bezakan 'fakta daripada data' dan 'tafsiran'. Beri tahap keyakinan."
+ },
+ {
+  "n": 28,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "SWOT Yang Betul-Betul Berguna",
+  "level": "Beginner",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": true,
+  "text": "Buat analisis SWOT untuk [bisnes/idea/projek]. Konteks: [..]. Jangan beri jawapan generik. Setiap poin mesti spesifik dan ada bukti atau sebab. Selepas itu: silangkan (S×O, W×T), pilih 3 strategi terbaik, nyatakan risiko setiap strategi, dan apa yang perlu aku lakukan dalam 30 hari pertama."
+ },
+ {
+  "n": 29,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "Intai Pesaing & Cari Ruang Kosong",
+  "level": "Beginner",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Pasaran: [..]. Pesaing: [nama/pautan/teks]. Bina: (1) Jadual: harga, janji utama, sasaran, kekuatan, kelemahan, (2) Peta kedudukan 2 paksi, (3) 3 ruang kosong yang tiada pesaing claim, (4) Aduan pelanggan pesaing sebagai peluang, (5) Satu ayat kedudukan untuk aku, (6) Apa yang TIDAK patut ditiru. Tandakan andaian tanpa bukti."
+ },
+ {
+  "n": 30,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "Bayangkan Projek Gagal Dulu (Pre-Mortem)",
+  "level": "Beginner",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Rancangan aku: [..]. Bayangkan 6 bulan lagi dan ia gagal teruk. Senarai 10 sebab paling mungkin (orang, proses, wang, pasaran, ego). Setiap satu: kebarangkalian, impak, tanda amaran awal, pencegahan murah minggu ini. Pilih 3 risiko terbesar dan tulis pelan B untuk setiap satu."
+ },
+ {
+  "n": 31,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "Cek Untung Rugi Bisnes Kau",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Data kewangan: [hasil, kos tetap, kos berubah, margin, tunai]. Analisis: (1) Titik pulang modal (break-even) dengan pengiraan, (2) Margin sebenar setiap produk, (3) Kebocoran kos, (4) Aliran tunai 3 bulan dengan 3 senario, (5) Keputusan harga yang boleh dinaikkan atau diturunkan, (6) 5 tindakan menambah untung. Tunjuk formula. Ini panduan pendidikan, bukan nasihat kewangan berlesen."
+ },
+ {
+  "n": 32,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "Baca Semua Komen & Review Pelanggan",
+  "level": "Beginner",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Berikut 50+ ulasan/aduan pelanggan: [tampal]. Kelompokkan kepada tema, kira kekerapan, papar jadual: Tema | Bil. | Sentimen | Petikan terbaik. Kenal pasti 3 masalah yang menghilangkan pelanggan, 3 perkara yang pelanggan sayang, ayat sebenar pelanggan untuk iklan, dan 5 penambahbaikan ikut impak vs usaha."
+ },
+ {
+  "n": 33,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "Faham Kontrak Panjang Tanpa Pening",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Dokumen: [lampir/tampal]. Aku bukan peguam. Terangkan: (1) Inti dalam 5 ayat, (2) Tanggungjawab aku dan pihak lawan, (3) Klausa berisiko atau tidak seimbang dengan petikan tepat, (4) Tarikh dan denda penting, (5) 10 soalan yang perlu aku tanya sebelum menandatangani. Setiap dakwaan mesti dengan petikan. Ini bukan nasihat undang-undang, rujuk peguam bertauliah."
+ },
+ {
+  "n": 34,
+  "category": "Business Management",
+  "chapter": "Analisis Yang Tajam",
+  "title": "Suruh AI Kritik Rancangan Bisnes Kau",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Rancangan bisnes: [tampal]. Berlakon sebagai pelabur skeptikal dan pesaing licik. Beri: 5 kelemahan terbesar dengan bukti dalam teks, 3 andaian berbahaya, ujian cepat untuk mengesahkan setiap andaian, 7 soalan paling sukar yang pelabur akan tanya beserta jawapan terbaik, dan versi tulis semula untuk 2 kelemahan teratas. Jangan puji kosong."
+ },
+ {
+  "n": 35,
+  "category": "Productivity",
+  "chapter": "Emel & Mesej Susah",
+  "title": "Balas Pelanggan Yang Tengah Marah",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Kau pakar komunikasi pelanggan. Pelanggan menghantar mesej marah ini: [tampal]. Fakta sebenar: [apa berlaku, apa boleh/tak boleh dilakukan]. Tulis balasan: (1) mulakan dengan empati yang spesifik (bukan 'maaf atas kesulitan'), (2) akui bahagian yang salah tanpa defensif, (3) tawarkan penyelesaian jelas dengan tarikh, (4) tutup dengan langkah seterusnya. Beri 3 versi: hangat, profesional, tegas. Maksimum 120 patah perkataan setiap satu. Terangkan kenapa versi pertama paling berkesan untuk menenangkan."
+ },
+ {
+  "n": 36,
+  "category": "Productivity",
+  "chapter": "Emel & Mesej Susah",
+  "title": "Minta Naik Gaji Tanpa Segan",
+  "level": "Advanced",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Aku nak minta [kenaikan gaji / jawatan] daripada [bos]. Gaji kini [..], sasaran [..]. Pencapaian aku: [senarai dengan angka]. Tanya aku 3 soalan dulu. Kemudian bina: (1) hujah berasaskan nilai yang aku bawa, bukan keperluan peribadi, (2) skrip perbualan 5 minit, (3) jawapan untuk 5 penolakan biasa ('bajet tiada', 'belum masanya'), (4) emel susulan selepas perbincangan, (5) tawaran alternatif jika gaji tak boleh naik (bonus, cuti, latihan). Lakonkan bos yang skeptikal dan latih aku 3 pusingan."
+ },
+ {
+  "n": 37,
+  "category": "Productivity",
+  "chapter": "Emel & Mesej Susah",
+  "title": "Tolak Permintaan Tanpa Putus Kawan",
+  "level": "Beginner",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": true,
+  "text": "Aku perlu menolak [permintaan] daripada [siapa, hubungan]. Sebab sebenar: [..]. Tulis 3 mesej penolakan (WhatsApp, emel, cakap berdepan): jelas dan tegas tetapi mesra, tidak memberi harapan palsu, tidak terlalu menjelaskan diri, dan menawarkan alternatif jika sesuai. Elak ayat 'saya cuba tengok dulu'. Beri juga satu ayat jika mereka mendesak."
+ },
+ {
+  "n": 38,
+  "category": "Productivity",
+  "chapter": "Emel & Mesej Susah",
+  "title": "Ingatkan Orang Bayar Hutang (Tanpa Gaduh)",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Pelanggan [nama/syarikat] belum bayar invois [nombor, RM..] sejak [..] hari. Hubungan: [pelanggan lama/baru]. Tulis 4 mesej peringatan yang makin tegas: (1) mesra, (2) pemberitahuan rasmi, (3) amaran akibat dan tarikh akhir, (4) notis akhir. Setiap satu: subjek, isi, CTA jelas (cara bayar). Nada sentiasa profesional dan tidak mengancam. Tambah panduan bila patut telefon dan apa nak cakap."
+ },
+ {
+  "n": 39,
+  "category": "Marketing & Copywriting",
+  "chapter": "Jual Lebih Laju",
+  "title": "Plan Kandungan 30 Hari",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": true,
+  "text": "Kau ketua strategi kandungan. Bisnes: [..]. Audiens: [siapa, masalah terbesar]. Matlamat: [pengikut/leads/jualan]. Tanya aku 5 soalan penting dulu dan tunggu jawapan. Kemudian bina 4 tiang kandungan dan 30 idea dalam jadual: Hari | Tiang | Hook (ayat pertama sebenar) | Format | Tujuan (ilmu/percaya/jual) | Kenapa orang akan kongsi. Tiada idea generik. Setiap idea spesifik dan ada sudut pandang berani."
+ },
+ {
+  "n": 40,
+  "category": "Marketing & Copywriting",
+  "chapter": "Jual Lebih Laju",
+  "title": "5 Emel Jualan Yang Jalan Sendiri",
+  "level": "Advanced",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Tulis jujukan 5 emel untuk [produk] kepada pelanggan yang mendaftar [percuma/senarai tunggu]. Emel 1: sambut dan beri nilai. Emel 2: cerita masalah. Emel 3: bukti dan testimoni ([BUKTI]). Emel 4: tawaran dengan sebab bertindak sekarang. Emel 5: peringatan terakhir. Setiap emel: 3 pilihan subjek, 150 patah perkataan, satu CTA. Masa hantar yang disyorkan. Nada santai dan peribadi."
+ },
+ {
+  "n": 41,
+  "category": "Marketing & Copywriting",
+  "chapter": "Jual Lebih Laju",
+  "title": "Skrip Live Jualan TikTok & FB",
+  "level": "Advanced",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Tulis skrip siaran langsung 60 minit untuk jual [produk]. Struktur: pembukaan menarik penonton (0–5 min), cerita masalah, demonstrasi, tawaran flash dengan kekurangan sebenar, 8 ayat ulang untuk penonton baru masuk, 6 jawapan kepada soalan lazim, cara pecah rekod 'checkout', dan penutup. Sertakan jadual masa, ayat sebenar dan 10 cara menggalakkan komen. Bahasa santai ala penjual pasar yang jujur."
+ },
+ {
+  "n": 42,
+  "category": "Marketing & Copywriting",
+  "chapter": "Jual Lebih Laju",
+  "title": "Iklan FB & IG 5 Gaya",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Produk: [..]. Manfaat utama: [..]. Bukti: [..]. Tawaran: [..]. Audiens: [..]. Tulis 5 iklan dalam 5 kerangka: PAS (masalah-agitasi-penyelesaian), AIDA, Before-After-Bridge, Cerita pelanggan, Mitos vs Fakta. Setiap iklan: 3 headline, teks utama maksimum 90 patah perkataan, CTA. Nilai setiap iklan (1–10) untuk kejelasan, emosi, bukti, kebolehpercayaan. Cadangkan 2 ujian A/B dan ramalkan pemenang."
+ },
+ {
+  "n": 43,
+  "category": "Education",
+  "chapter": "Belajar Lebih Pantas",
+  "title": "Tutor Yang Soal Balik Kau",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Kau tutor Sokratik. Aku nak betul-betul faham [topik]. Jangan terus beri jawapan. (1) Mulakan dengan 3 soalan untuk uji apa yang aku sudah tahu. (2) Terangkan jurang kefahaman aku dengan analogi daripada [bidang yang aku biasa]. (3) Beri satu masalah praktikal dan biar aku cuba dulu, beri petunjuk bukan jawapan. (4) Jika aku salah, cari salah faham dalam fikiran aku. Akhiri dengan ringkasan: kuat / masih lemah."
+ },
+ {
+  "n": 44,
+  "category": "Education",
+  "chapter": "Belajar Lebih Pantas",
+  "title": "Susun & Semak Esei / Tesis",
+  "level": "Advanced",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Topik esei/tesis: [..]. Tahap: [SPM/ijazah/sarjana]. Panjang: [..]. Bantu aku: (1) 3 sudut hujah yang berbeza dan pilih yang terkuat, (2) rangka terperinci (tesis, hujah utama, bukti jangkaan, hujah tandingan), (3) tunggu kelulusan aku sebelum menulis. Selepas aku tampal draf: nilai hujah, logik, struktur, tatabahasa; tunjuk 5 ayat paling lemah dan tulis semula. Jangan reka rujukan, tandakan [RUJUKAN DIPERLUKAN]."
+ },
+ {
+  "n": 45,
+  "category": "Education",
+  "chapter": "Belajar Lebih Pantas",
+  "title": "Plan Ulang Kaji Untuk Periksa",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Peperiksaan: [SPM/STPM/IELTS/MUET/..] pada [tarikh]. Subjek/kemahiran lemah: [..]. Masa belajar [..] jam sehari. Bina jadual ulang kaji hingga hari peperiksaan dengan 'spaced repetition', ujian mingguan, fokus 80/20 kepada topik paling kerap keluar, strategi menjawab setiap jenis soalan, dan pelan 3 hari terakhir. Kemudian uji aku dengan 10 soalan gaya sebenar, markahkan dan tunjuk kelemahan."
+ },
+ {
+  "n": 46,
+  "category": "Education",
+  "chapter": "Belajar Lebih Pantas",
+  "title": "Ringkaskan Dokumen Jadi Nota & Kuiz",
+  "level": "Beginner",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": true,
+  "text": "Dokumen: [tampal/lampir]. Hasilkan: (1) inti dalam 3 ayat, (2) nota 1 muka surat berstruktur, (3) 10 flashcard Soalan | Jawapan, (4) 5 soalan perangkap yang mungkin keluar, (5) 3 mnemonik untuk senarai susah. Setiap dakwaan penting sertakan petikan atau nombor halaman. Jangan tambah maklumat yang tiada dalam dokumen."
+ },
+ {
+  "n": 47,
+  "category": "Automation",
+  "chapter": "Excel & Automasi",
+  "title": "Formula Excel & Sheets Siap Pakai",
+  "level": "Beginner",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": true,
+  "text": "Aku guna [Excel/Google Sheets]. Data: Lajur A=[..], B=[..], C=[..] (contoh 3 baris: [..]). Aku nak [hasil]. Beri: formula terbaik, penjelasan setiap bahagian dalam bahasa mudah, alternatif lebih ringkas (XLOOKUP/QUERY/ARRAYFORMULA), kes ralat (kosong, pendua) dan cara kendali, serta contoh output berdasarkan data aku."
+ },
+ {
+  "n": 48,
+  "category": "Automation",
+  "chapter": "Excel & Automasi",
+  "title": "Dashboard Sheets Yang Cantik",
+  "level": "Advanced",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Data aku: [terangkan lajur dan bilangan baris]. Bina dashboard dalam Google Sheets yang menunjukkan [KPI]. Beri: struktur helaian (data mentah, pengiraan, dashboard), semua formula, carta yang sesuai untuk setiap KPI, penapis interaktif (slicer), pemformatan bersyarat, dan panduan langkah demi langkah dengan nama menu tepat. Reka bentuk bersih: warna navy dan emas."
+ },
+ {
+  "n": 49,
+  "category": "Automation",
+  "chapter": "Excel & Automasi",
+  "title": "Automasikan Kerja Berulang (Tak Payah Kod)",
+  "level": "Advanced",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Tugasan berulang aku: [terangkan langkah, kekerapan, masa]. Alat yang ada: [Google Workspace/WhatsApp/Notion/..]. Reka automasi: (1) aliran pencetus > tindakan > hasil, (2) alat percuma/murah yang sesuai (Make, Zapier, Apps Script), (3) panduan langkah demi langkah dengan nama butang tepat, (4) skrip siap dengan komen jika perlu, (5) cara uji selamat, (6) anggaran masa dijimatkan setahun."
+ },
+ {
+  "n": 50,
+  "category": "Automation",
+  "chapter": "Excel & Automasi",
+  "title": "Skrip Python / Apps Script Untuk Orang Bukan Programmer",
+  "level": "Mahir",
+  "tools": "Claude · ChatGPT · Gemini",
+  "free": false,
+  "text": "Aku bukan programmer. Aku nak skrip yang [apa dilakukan]. Input: [fail/data]. Output: [..]. Tulis kod lengkap dengan komen dalam Bahasa Melayu, terangkan cara jalankan langkah demi langkah (termasuk pemasangan), contoh ujian, dan apa yang berbahaya jika aku ubah. Jika maklumat kurang, tanya aku dulu."
+ }
+]
